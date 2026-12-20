@@ -1,0 +1,288 @@
+{
+  "site": {
+    "name": "Shaivik Technologies",
+    "description": "Building scalable, high-performance mobile, web, AI and cloud solutions for modern businesses."
+  },
+  "nav": {
+    "logoLabel": "Shaivik Technologies",
+    "links": [
+      { "name": "Home", "href": "/" },
+      { "name": "Services", "href": "#services" },
+      { "name": "Solutions", "href": "#solutions" },
+      { "name": "Projects", "href": "#projects" },
+      { "name": "Developers", "href": "/developers" },
+      { "name": "Contact", "href": "#contact" }
+    ],
+    "talkCta": "Get Free Quote"
+  },
+  "hero": {
+    "eyebrow": "Shaivik Technologies",
+    "titleLine1": "Build Smarter.",
+    "titleHighlight": "Grow Faster.",
+    "titleGradientPart": "",
+    "titleLine2": "POWERED BY TECHNOLOGY.",
+    "description": "AI-powered digital products for modern businesses.",
+    "startProjectCta": "Get Free Quote",
+    "whatsappCta": "WhatsApp Us",
+    "quoteCta": "Request a Quote",
+    "exploreCta": "Explore Services"
+  },
+  "trustPills": [
+    { "id": "on-time", "label": "On-Time Delivery", "icon": "timer" },
+    { "id": "scalable", "label": "Scalable Solutions", "icon": "layers" },
+    { "id": "client-first", "label": "Client First Approach", "icon": "users" },
+    { "id": "trusted", "label": "Trusted by Businesses", "icon": "check" }
+  ],
+  "modal": {
+    "title": "Get Free Quote",
+    "subtitle": "Tell us about your digital product vision. Our engineering team will get back to you shortly.",
+    "fields": {
+      "fullNameLabel": "Full Name *",
+      "fullNamePlaceholder": "e.g. Alex Morgan",
+      "mobileLabel": "Mobile Number *",
+      "mobilePlaceholder": "e.g. +91 9876543210",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "alex@company.com",
+      "companyLabel": "Company / Organization",
+      "companyPlaceholder": "Acme Technologies",
+      "projectTypeLabel": "Project Type",
+      "projectTypePlaceholder": "Mobile App, Web, AI...",
+      "requirementsLabel": "Describe your project requirements *",
+      "requirementsPlaceholder": "Features needed, target platform, target launch date...",
+      "submitButton": "Submit Project Request",
+      "successMessage": "Thank you! Your project inquiry has been received. Our team will contact you shortly."
+    }
+  },
+  "services": {
+    "eyebrow": "Capabilities",
+    "titleLine1": "ENGINEERED FOR",
+    "titleHighlight": "DIGITAL EXCELLENCE.",
+    "description": "Comprehensive digital product engineering from native mobile platforms to enterprise AI architecture.",
+    "learnMore": "Learn More",
+    "items": [
+      {
+        "id": "mobile-development",
+        "number": "01",
+        "title": "Mobile Product Engineering",
+        "description": "High-performance iOS, Android, and cross-platform Flutter/React Native solutions built for real enterprise scale.",
+        "tags": ["iOS", "Android", "Flutter", "Kotlin", "React Native"]
+      },
+      {
+        "id": "web-engineering",
+        "number": "02",
+        "title": "Modern Web Platforms",
+        "description": "Next-generation web applications engineered with Next.js, React, TypeScript, and serverless cloud architectures.",
+        "tags": ["Next.js", "React", "TypeScript", "Tailwind CSS"]
+      },
+      {
+        "id": "ai-solutions",
+        "number": "03",
+        "title": "Enterprise AI & Intelligent Systems",
+        "description": "Custom LLM integrations, autonomous agent workflows, and intelligent automation systems built for business efficiency.",
+        "tags": ["GenAI", "LLMs", "RAG Systems", "Python API"]
+      },
+      {
+        "id": "cloud-architecture",
+        "number": "04",
+        "title": "Cloud Infrastructure & DevOps",
+        "description": "Scalable cloud deployment, microservices backend design, automated CI/CD pipelines, and high-availability database management.",
+        "tags": ["AWS", "Docker", "Node.js", "PostgreSQL"]
+      },
+      {
+        "id": "uiux-design",
+        "number": "05",
+        "title": "UI/UX & Product Experience Design",
+        "description": "Cinematic visual design, intuitive user interfaces, and interaction design crafted to delight users and drive conversion.",
+        "tags": ["Design Systems", "Prototyping", "UI/UX", "WebGL"]
+      }
+    ]
+  },
+  "solutions": {
+    "eyebrow": "Solutions Ecosystem",
+    "titleLine1": "WE BUILD",
+    "titleHighlight": "DIGITAL SYSTEMS.",
+    "description": "From mobile applications to AI-powered platforms, Shaivik Technologies builds digital systems designed around real business needs.",
+    "items": [
+      {
+        "id": "fintech-platforms",
+        "category": "FINANCIAL TECHNOLOGY",
+        "title": "Scalable Banking & Payment Ecosystems",
+        "description": "Secure, compliant payment gateways, wallet systems, and financial analytics platforms with real-time transaction processing.",
+        "features": ["PCI-DSS Ready", "Real-Time Ledger", "Encrypted Auth"]
+      },
+      {
+        "id": "healthcare-systems",
+        "category": "HEALTHCARE & MEDTECH",
+        "title": "Patient Portal & Telehealth Platforms",
+        "description": "HIPAA-compliant telemedicine interfaces, electronic health record workflows, and remote diagnostic mobile apps.",
+        "features": ["HIPAA Compliant", "Real-Time Video", "EHR Sync"]
+      },
+      {
+        "id": "ecommerce-retail",
+        "category": "E-COMMERCE & RETAIL",
+        "title": "High-Conversion Commerce Engine",
+        "description": "Headless e-commerce web applications, inventory management systems, and personalized AI product recommendation engines.",
+        "features": ["Headless CMS", "Global CDN", "AI Recommender"]
+      },
+      {
+        "id": "ai-automation",
+        "category": "ENTERPRISE AUTOMATION",
+        "title": "Autonomous Agent Workflows",
+        "description": "Custom AI agent orchestrations for document intelligence, customer support automation, and data pipeline ingestion.",
+        "features": ["LLM Pipelines", "Vector Search", "Workflow Engine"]
+      },
+      {
+        "id": "logistics-tracking",
+        "category": "LOGISTICS & SUPPLY CHAIN",
+        "title": "Real-Time Fleet & Order Tracking",
+        "description": "GPS vehicle telemetry, automated route optimization, and driver dispatch mobile applications built for scale.",
+        "features": ["Telemetry", "Route Optimization", "Live Maps"]
+      },
+      {
+        "id": "saas-platforms",
+        "category": "ENTERPRISE SAAS",
+        "title": "Multi-Tenant Cloud Platforms",
+        "description": "Custom B2B SaaS applications engineered with role-based access control, subscription billing, and multi-region deployment.",
+        "features": ["Multi-Tenancy", "Stripe Billing", "RBAC Auth"]
+      }
+    ]
+  },
+  "projects": {
+    "eyebrow": "Selected Works",
+    "titleLine1": "FEATURED",
+    "titleHighlight": "PROJECTS.",
+    "items": [
+      {
+        "id": "project-hungryfood",
+        "number": "01",
+        "category": "FOOD DELIVERY PLATFORM",
+        "title": "HungryFood",
+        "description": "A food delivery admin dashboard for tracking orders, monitoring delivery progress, and reviewing restaurant performance across service zones.",
+        "gradient": "from-orange-900/40 via-amber-900/20 to-slate-950",
+        "image": "/logos/project-hungryfood.png",
+        "techStack": ["PHP", "Laravel", "Flutter", "React", "MySQL"]
+      },
+      {
+        "id": "project-multivendor",
+        "number": "02",
+        "category": "MULTIVENDOR E-COMMERCE PLATFORM",
+        "title": "Multivendor",
+        "description": "A multivendor e-commerce platform with a central admin dashboard for tracking orders, monitoring deliveries, and reviewing individual store performance across service zones.",
+        "gradient": "from-orange-900/40 via-amber-900/20 to-slate-950",
+        "image": "/logos/project-multivendor.png",
+        "techStack": ["PHP", "Laravel", "Flutter", "MySQL"]
+      },
+      {
+        "id": "project-shaivik-ai",
+        "number": "03",
+        "category": "MULTI-TENANT AI SAAS PLATFORM",
+        "title": "Shaivik AI Platform",
+        "description": "A multi-tenant AI SaaS platform with dedicated workspaces for organizations to manage their users, projects, and AI agents. A central admin dashboard gives platform administrators visibility into conversation activity and service health.",
+        "gradient": "from-cyan-900/40 via-blue-900/20 to-slate-950",
+        "image": "/logos/project-shaivik-ai.png",
+        "techStack": ["Node.js", "Next.js", "React", "PostgreSQL"]
+      }
+    ]
+  },
+  "whyShaivik": {
+    "eyebrow": "Why Shaivik",
+    "titleLine1": "TECHNOLOGY WITH",
+    "titleHighlight": "PURPOSE.",
+    "description": "We combine engineering, design and AI to build digital products that solve real business problems.",
+    "principles": [
+      {
+        "number": "01",
+        "title": "ENGINEERING FIRST",
+        "description": "Reliable architecture, maintainable code, and scalable systems built for long-term production resilience."
+      },
+      {
+        "number": "02",
+        "title": "USER CENTERED",
+        "description": "Technology should create simple, intuitive, and meaningful digital experiences across every touchpoint."
+      },
+      {
+        "number": "03",
+        "title": "AI READY",
+        "description": "Build modern software products ready for intelligent automation, agent workflows, and generative AI capabilities."
+      },
+      {
+        "number": "04",
+        "title": "BUILT TO SCALE",
+        "description": "Systems designed from foundational architecture to expand seamlessly as your business grows."
+      }
+    ]
+  },
+  "technology": {
+    "eyebrow": "Tech Stack & Capabilities",
+    "titleLine1": "BUILT WITH MODERN",
+    "titleHighlight": "ENGINEERING TOOLS.",
+    "categories": [
+      {
+        "category": "MOBILE PLATFORMS",
+        "items": ["iOS", "Android", "Flutter", "React Native", "Swift", "Kotlin"]
+      },
+      {
+        "category": "WEB & FRONTEND",
+        "items": ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Three.js", "GSAP"]
+      },
+      {
+        "category": "AI & BACKEND",
+        "items": ["Python", "Node.js", "FastAPI", "LangChain", "Vector DBs", "PostgreSQL"]
+      },
+      {
+        "category": "CLOUD & DEVOPS",
+        "items": ["AWS", "GCP", "Docker", "Kubernetes", "CI/CD", "Redis"]
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Start Your Transformation",
+    "titleLine1": "LET'S BUILD",
+    "titleHighlight": "SOMETHING GREAT.",
+    "description": "Have an idea, product or business challenge? Let's turn it into a scalable digital experience.",
+    "primaryCta": "Start A Project",
+    "secondaryCta": "Explore Services"
+  },
+  "footer": {
+    "brandTitle": "Shaivik Technologies",
+    "description": "We build innovative digital solutions that help businesses grow, scale and succeed in the digital world.",
+    "companyTitle": "Company",
+    "companyLinks": [
+      { "name": "About Us", "href": "/#why-shaivik" },
+      { "name": "API Docs", "href": "/developers" },
+      { "name": "Careers", "href": "/#contact" }
+    ],
+    "servicesTitle": "Services",
+    "servicesList": [
+      { "name": "Mobile Development", "href": "#services" },
+      { "name": "Web Development", "href": "#services" },
+      { "name": "AI Solutions", "href": "#services" },
+      { "name": "Cloud Solutions", "href": "#services" },
+      { "name": "UI/UX Design", "href": "#services" },
+      { "name": "Digital Marketing", "href": "#services" }
+    ],
+    "contactTitle": "Contact Us",
+    "contactInfo": {
+      "location": "Plot 192 BDL, Hyderabad, Telangana, India",
+      "email": "support@shaiviktechnologies.in",
+      "phone": "+91 7981742294",
+      "hours": "Mon - Sat: 10:00 AM - 7:00 PM"
+    },
+    "socialLinks": [
+      { "name": "Facebook", "icon": "facebook", "url": "https://facebook.com" },
+      {
+        "name": "Instagram",
+        "icon": "instagram",
+        "url": "https://www.instagram.com/shaiviktechnologies/"
+      },
+      {
+        "name": "YouTube",
+        "icon": "youtube",
+        "url": "https://www.youtube.com/@shaiviktechnologies"
+      },
+      { "name": "X", "icon": "x", "url": "https://x.com" },
+      { "name": "GitHub", "icon": "github", "url": "https://github.com/Shaiviktechnologies" }
+    ],
+    "copyright": "© 2026 Shaivik Technologies. All rights reserved."
+  }
+}

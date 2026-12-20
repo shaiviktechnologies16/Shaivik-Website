@@ -1,0 +1,56 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' width='1200' height='800'>
+  <defs>
+    <linearGradient id='bg3' x1='0%' y1='0%' x2='100%' y2='100%'>
+      <stop offset='0%' stop-color='#040f1e'/>
+      <stop offset='50%' stop-color='#091e36'/>
+      <stop offset='100%' stop-color='#0f2942'/>
+    </linearGradient>
+    <linearGradient id='card3' x1='0%' y1='0%' x2='100%' y2='100%'>
+      <stop offset='0%' stop-color='#0b192c' stop-opacity='0.9'/>
+      <stop offset='100%' stop-color='#152a45' stop-opacity='0.7'/>
+    </linearGradient>
+    <filter id='glow3' x='-20%' y='-20%' width='140%' height='140%'>
+      <feGaussianBlur stdDeviation='10' result='blur'/>
+      <feComposite in='SourceGraphic' in2='blur' operator='over'/>
+    </filter>
+  </defs>
+  <rect width='1200' height='800' fill='url(#bg3)'/>
+
+  <!-- Ambient Glow Orbs -->
+  <circle cx='350' cy='300' r='240' fill='#0284c7' opacity='0.16' filter='url(#glow3)'/>
+  <circle cx='850' cy='500' r='230' fill='#f43f5e' opacity='0.12' filter='url(#glow3)'/>
+
+  <!-- Main Dashboard Frame -->
+  <rect x='120' y='100' width='960' height='600' rx='24' fill='url(#card3)' stroke='#1d4ed8' stroke-width='1.5'/>
+
+  <!-- Header -->
+  <rect x='160' y='140' width='880' height='60' rx='12' fill='#061325' stroke='#1e3a8a' stroke-width='1'/>
+  <circle cx='195' cy='170' r='14' fill='#38bdf8'/>
+  <text x='225' y='175' fill='#f8fafc' font-family='system-ui, sans-serif' font-weight='700' font-size='16' letter-spacing='1'>PULSE TELEHEALTH PATIENT PORTAL</text>
+  <rect x='850' y='153' width='170' height='34' rx='8' fill='#0284c7'/>
+  <text x='870' y='175' fill='#ffffff' font-family='system-ui, sans-serif' font-weight='600' font-size='13'>HIPAA COMPLIANT</text>
+
+  <!-- ECG Heartbeat Waveform -->
+  <path d='M160 380 L350 380 L380 340 L410 440 L440 260 L470 470 L500 360 L530 390 L560 380 L1040 380' fill='none' stroke='#38bdf8' stroke-width='4' filter='url(#glow3)'/>
+  <path d='M160 380 L350 380 L380 340 L410 440 L440 260 L470 470 L500 360 L530 390 L560 380 L1040 380' fill='none' stroke='#ffffff' stroke-width='2'/>
+
+  <!-- Pulse Heart Marker -->
+  <circle cx='440' cy='260' r='10' fill='#f43f5e' stroke='#ffffff' stroke-width='2.5' filter='url(#glow3)'/>
+
+  <!-- Vitals Cards -->
+  <rect x='160' y='500' width='260' height='150' rx='16' fill='#061325' stroke='#1e3a8a' stroke-width='1'/>
+  <text x='185' y='535' fill='#94a3b8' font-family='system-ui, sans-serif' font-size='13'>HEART RATE (BPM)</text>
+  <text x='185' y='580' fill='#f43f5e' font-family='system-ui, sans-serif' font-weight='800' font-size='32'>72 BPM</text>
+  <text x='185' y='620' fill='#34d399' font-family='system-ui, sans-serif' font-size='12'>● Normal Resting Rhythm</text>
+
+  <rect x='440' y='500' width='260' height='150' rx='16' fill='#061325' stroke='#1e3a8a' stroke-width='1'/>
+  <text x='465' y='535' fill='#94a3b8' font-family='system-ui, sans-serif' font-size='13'>OXYGEN SATURATION</text>
+  <text x='465' y='580' fill='#38bdf8' font-family='system-ui, sans-serif' font-weight='800' font-size='32'>99% SpO2</text>
+  <text x='465' y='620' fill='#34d399' font-family='system-ui, sans-serif' font-size='12'>● Optimal Telemetry</text>
+
+  <rect x='720' y='500' width='320' height='150' rx='16' fill='#061325' stroke='#1e3a8a' stroke-width='1'/>
+  <text x='745' y='535' fill='#94a3b8' font-family='system-ui, sans-serif' font-size='13'>VIDEO CONSULTATION</text>
+  <text x='745' y='575' fill='#f8fafc' font-family='system-ui, sans-serif' font-weight='700' font-size='18'>HD Specialist Session</text>
+  <rect x='745' y='595' width='140' height='34' rx='8' fill='#16a34a'/>
+  <text x='762' y='617' fill='#ffffff' font-family='system-ui, sans-serif' font-weight='600' font-size='12'>CONNECTED</text>
+</svg>
