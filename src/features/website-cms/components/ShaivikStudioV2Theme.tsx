@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
+import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,10 +16,10 @@ import {
   Sparkles,
   X,
   type LucideIcon,
-} from 'lucide-react';
-import { useState } from 'react';
-import type { CSSProperties, FormEvent, ReactNode } from 'react';
-import type { WebsiteThemePreviewData } from '@/infrastructure/api/website-cms.api';
+} from "lucide-react";
+import { useState } from "react";
+import type { CSSProperties, FormEvent, ReactNode } from "react";
+import type { WebsiteThemePreviewData } from "@/infrastructure/api/website-cms.api";
 
 type Entry = {
   id?: string;
@@ -36,222 +36,212 @@ type Section = {
   sortOrder?: number;
 };
 
-const navy = '#102c60';
-const blue = '#0759e8';
+const navy = "#102c60";
+const blue = "#0759e8";
 const projectFallbacks = [
   {
-    name: 'Shaivik AI Platform',
-    slug: 'shaivik-ai-platform',
-    category: 'Multi-Tenant AI SaaS Platform',
+    name: "Shaivik AI Platform",
+    slug: "shaivik-ai-platform",
+    category: "Multi-Tenant AI SaaS Platform",
     description:
-      'Built a multi-tenant AI SaaS platform with workspace isolation, RAG knowledge search, and streaming AI conversations.',
+      "Built a multi-tenant AI SaaS platform with workspace isolation, RAG knowledge search, and streaming AI conversations.",
     capabilities: [
-      'Multi-tenant SaaS architecture',
-      'AI agents',
-      'Knowledge / RAG',
-      'Embeddable chat',
-      'Workspace management',
+      "Multi-tenant SaaS architecture",
+      "AI agents",
+      "Knowledge / RAG",
+      "Embeddable chat",
+      "Workspace management",
     ],
-    tech: ['Node.js', 'Next.js', 'React', 'PostgreSQL'],
-    image: '/theme-assets/project-shaivik-ai.png',
+    tech: ["Node.js", "Next.js", "React", "PostgreSQL"],
+    image: "/theme-assets/project-shaivik-ai.png",
   },
   {
-    name: 'HungryFood',
-    slug: 'hungryfood',
-    category: 'Food Delivery Platform',
+    name: "HungryFood",
+    slug: "hungryfood",
+    category: "Food Delivery Platform",
     description:
-      'Built an end-to-end food ordering, kitchen dispatch, and real-time delivery platform for multi-branch restaurants.',
+      "Built an end-to-end food ordering, kitchen dispatch, and real-time delivery platform for multi-branch restaurants.",
+    capabilities: ["Customer mobile ordering", "Vendor & kitchen dispatch", "Live order tracking"],
+    tech: ["PHP", "Laravel", "Flutter", "React", "MySQL"],
+    image: "/theme-assets/project-hungryfood.png",
+  },
+  {
+    name: "Multivendor",
+    slug: "multivendor",
+    category: "Multivendor E-Commerce Platform",
+    description:
+      "Engineered a scalable commerce marketplace connecting independent sellers, product catalogs, and mobile checkout.",
     capabilities: [
-      'Customer mobile ordering',
-      'Vendor & kitchen dispatch',
-      'Live order tracking',
+      "Vendor onboarding & storefronts",
+      "Catalog & inventory management",
+      "Unified mobile & web checkout",
     ],
-    tech: ['PHP', 'Laravel', 'Flutter', 'React', 'MySQL'],
-    image: '/theme-assets/project-hungryfood.png',
+    tech: ["PHP", "Laravel", "Flutter", "MySQL"],
+    image: "/theme-assets/project-multivendor.png",
   },
   {
-    name: 'Multivendor',
-    slug: 'multivendor',
-    category: 'Multivendor E-Commerce Platform',
+    name: "Aurora",
+    slug: "aurora",
+    category: "Mobile Financial Product",
     description:
-      'Engineered a scalable commerce marketplace connecting independent sellers, product catalogs, and mobile checkout.',
-    capabilities: [
-      'Vendor onboarding & storefronts',
-      'Catalog & inventory management',
-      'Unified mobile & web checkout',
-    ],
-    tech: ['PHP', 'Laravel', 'Flutter', 'MySQL'],
-    image: '/theme-assets/project-multivendor.png',
+      "Designed and built a mobile-first financial product experience focused on clarity, security, and fast onboarding.",
+    capabilities: ["Mobile onboarding", "Portfolio visibility", "Secure APIs"],
+    tech: ["React Native", "TypeScript", "Cloud APIs"],
+    image: "/theme-assets/project-aurora.png",
   },
   {
-    name: 'Aurora',
-    slug: 'aurora',
-    category: 'Mobile Financial Product',
+    name: "Nexus",
+    slug: "nexus",
+    category: "Enterprise Knowledge Graph",
     description:
-      'Designed and built a mobile-first financial product experience focused on clarity, security, and fast onboarding.',
-    capabilities: ['Mobile onboarding', 'Portfolio visibility', 'Secure APIs'],
-    tech: ['React Native', 'TypeScript', 'Cloud APIs'],
-    image: '/theme-assets/project-aurora.png',
+      "Created an intelligent knowledge graph and vector search workspace for fast enterprise information retrieval.",
+    capabilities: ["Semantic vector search", "Document indexing", "AI assistants"],
+    tech: ["Vector Search", "AI Agents", "TypeScript"],
+    image: "/theme-assets/project-nexus.png",
   },
   {
-    name: 'Nexus',
-    slug: 'nexus',
-    category: 'Enterprise Knowledge Graph',
+    name: "Pulse",
+    slug: "pulse",
+    category: "Real-Time Monitoring Platform",
     description:
-      'Created an intelligent knowledge graph and vector search workspace for fast enterprise information retrieval.',
-    capabilities: ['Semantic vector search', 'Document indexing', 'AI assistants'],
-    tech: ['Vector Search', 'AI Agents', 'TypeScript'],
-    image: '/theme-assets/project-nexus.png',
-  },
-  {
-    name: 'Pulse',
-    slug: 'pulse',
-    category: 'Real-Time Monitoring Platform',
-    description:
-      'Built a real-time analytics and service health monitoring product with clear alerting and operational visibility.',
-    capabilities: ['Live telemetry', 'Incident alerting', 'Operational dashboards'],
-    tech: ['React', 'Streaming APIs', 'Cloud'],
-    image: '/theme-assets/project-pulse.png',
+      "Built a real-time analytics and service health monitoring product with clear alerting and operational visibility.",
+    capabilities: ["Live telemetry", "Incident alerting", "Operational dashboards"],
+    tech: ["React", "Streaming APIs", "Cloud"],
+    image: "/theme-assets/project-pulse.png",
   },
 ];
 const deliverableFallbacks = [
   {
-    title: 'Mobile Apps',
-    description: 'Native-feel iOS and Android applications built for reliability and speed.',
+    title: "Mobile Apps",
+    description: "Native-feel iOS and Android applications built for reliability and speed.",
     icon: Smartphone,
   },
   {
-    title: 'SaaS Platforms',
-    description: 'Multi-tenant web products with workspace isolation, billing, and role-based access.',
+    title: "SaaS Platforms",
+    description:
+      "Multi-tenant web products with workspace isolation, billing, and role-based access.",
     icon: Layers3,
   },
   {
-    title: 'AI Products',
-    description: 'Production AI agents, RAG knowledge search, and streaming assistants.',
+    title: "AI Products",
+    description: "Production AI agents, RAG knowledge search, and streaming assistants.",
     icon: Sparkles,
   },
   {
-    title: 'E-Commerce',
-    description: 'High-conversion storefronts, marketplaces, and custom checkout systems.',
+    title: "E-Commerce",
+    description: "High-conversion storefronts, marketplaces, and custom checkout systems.",
     icon: Monitor,
   },
   {
-    title: 'Enterprise Systems',
-    description: 'Secure internal platforms, APIs, and workflow automation built to scale.',
+    title: "Enterprise Systems",
+    description: "Secure internal platforms, APIs, and workflow automation built to scale.",
     icon: Braces,
   },
 ];
 const engineeringProofItems = [
   {
-    title: 'Engineering Ownership',
+    title: "Engineering Ownership",
     description:
-      'Experienced engineers remain responsible for architecture, implementation, and production quality.',
+      "Experienced engineers remain responsible for architecture, implementation, and production quality.",
   },
   {
-    title: 'Unified Product Delivery',
+    title: "Unified Product Delivery",
     description:
-      'Mobile, web, backend, cloud, and AI delivered without fragmented vendor handoffs.',
+      "Mobile, web, backend, cloud, and AI delivered without fragmented vendor handoffs.",
   },
   {
-    title: 'Production-Ready Architecture',
+    title: "Production-Ready Architecture",
     description:
-      'Security, scalability, maintainability, and observability considered from the beginning.',
+      "Security, scalability, maintainability, and observability considered from the beginning.",
   },
   {
-    title: 'Transparent Execution',
+    title: "Transparent Execution",
     description:
-      'Clear milestones, staging releases, direct communication, and post-launch support.',
+      "Clear milestones, staging releases, direct communication, and post-launch support.",
   },
 ];
 const whyShaivikItems = [
   {
-    title: 'Direct Engineering Communication',
+    title: "Direct Engineering Communication",
     description:
-      'Work directly with the people responsible for building your product, reducing communication layers and unnecessary handoffs.',
+      "Work directly with the people responsible for building your product, reducing communication layers and unnecessary handoffs.",
   },
   {
-    title: 'Product Thinking, Not Just Development',
+    title: "Product Thinking, Not Just Development",
     description:
-      'Technical decisions are made around business goals, user experience, maintainability, and long-term product growth.',
+      "Technical decisions are made around business goals, user experience, maintainability, and long-term product growth.",
   },
   {
-    title: 'One Team From Idea to Production',
+    title: "One Team From Idea to Production",
     description:
-      'Strategy, design, mobile, web, backend, AI, cloud, deployment, and support stay coordinated throughout delivery.',
+      "Strategy, design, mobile, web, backend, AI, cloud, deployment, and support stay coordinated throughout delivery.",
   },
   {
-    title: 'Long-Term Product Partnership',
+    title: "Long-Term Product Partnership",
     description:
-      'Support continues beyond launch through monitoring, improvements, scaling, and ongoing product evolution.',
+      "Support continues beyond launch through monitoring, improvements, scaling, and ongoing product evolution.",
   },
 ];
 const serviceFallbacks = [
   {
-    title: 'Mobile Product Engineering',
+    title: "Mobile Product Engineering",
     description:
-      'iOS and Android applications engineered for smooth performance, offline resilience, and long-term maintainability.',
+      "iOS and Android applications engineered for smooth performance, offline resilience, and long-term maintainability.",
   },
   {
-    title: 'Modern Web Platforms',
+    title: "Modern Web Platforms",
     description:
-      'Fast, accessible web applications and SaaS dashboards built with modern TypeScript and React architectures.',
+      "Fast, accessible web applications and SaaS dashboards built with modern TypeScript and React architectures.",
   },
   {
-    title: 'Enterprise AI & Intelligent Systems',
+    title: "Enterprise AI & Intelligent Systems",
     description:
-      'Practical AI agents, RAG knowledge search, and automated workflows integrated safely into business operations.',
+      "Practical AI agents, RAG knowledge search, and automated workflows integrated safely into business operations.",
   },
   {
-    title: 'Cloud Infrastructure & DevOps',
+    title: "Cloud Infrastructure & DevOps",
     description:
-      'Secure deployments, CI/CD pipelines, monitoring, and scalable cloud foundations built for production reliability.',
+      "Secure deployments, CI/CD pipelines, monitoring, and scalable cloud foundations built for production reliability.",
   },
   {
-    title: 'UI/UX & Product Experience Design',
+    title: "UI/UX & Product Experience Design",
     description:
-      'Clear user journeys, design systems, and responsive interfaces crafted around real customer workflows.',
+      "Clear user journeys, design systems, and responsive interfaces crafted around real customer workflows.",
   },
 ];
 const solutionFallbacks = [
   {
-    title: 'Digital commerce',
-    description:
-      'Connected storefront, catalog, and ordering experiences for modern commerce.',
+    title: "Digital commerce",
+    description: "Connected storefront, catalog, and ordering experiences for modern commerce.",
   },
   {
-    title: 'Customer experiences',
-    description:
-      'Mobile-first products that help customers discover, decide, and stay connected.',
+    title: "Customer experiences",
+    description: "Mobile-first products that help customers discover, decide, and stay connected.",
   },
   {
-    title: 'AI-powered operations',
-    description:
-      'Business agents and workflow tools that bring useful AI into daily work.',
+    title: "AI-powered operations",
+    description: "Business agents and workflow tools that bring useful AI into daily work.",
   },
 ];
 
 function valueText(value: unknown): string {
-  if (typeof value === 'string' || typeof value === 'number')
-    return String(value);
-  if (Array.isArray(value))
-    return value.map(valueText).filter(Boolean).join(' · ');
-  return '';
+  if (typeof value === "string" || typeof value === "number") return String(value);
+  if (Array.isArray(value)) return value.map(valueText).filter(Boolean).join(" · ");
+  return "";
 }
 function allText(value: unknown): string[] {
-  if (typeof value === 'string' || typeof value === 'number')
-    return [String(value)];
+  if (typeof value === "string" || typeof value === "number") return [String(value)];
   if (Array.isArray(value)) return value.flatMap(allText);
-  if (value && typeof value === 'object')
+  if (value && typeof value === "object")
     return Object.entries(value as Record<string, unknown>)
       .filter(([key]) => !/image|url|href|src|logo/i.test(key))
       .flatMap(([, item]) => allText(item));
   return [];
 }
 function imageValue(value: unknown): string | undefined {
-  if (typeof value === 'string' && /^(https?:\/\/|\/)/i.test(value))
-    return value;
+  if (typeof value === "string" && /^(https?:\/\/|\/)/i.test(value)) return value;
   if (Array.isArray(value)) return value.map(imageValue).find(Boolean);
-  if (!value || typeof value !== 'object') return undefined;
+  if (!value || typeof value !== "object") return undefined;
   for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
     if (/image|photo|thumbnail|cover/i.test(key)) {
       const found = imageValue(child);
@@ -260,13 +250,10 @@ function imageValue(value: unknown): string | undefined {
   }
   return undefined;
 }
-function collection(
-  data: WebsiteThemePreviewData,
-  ...names: string[]
-): Entry[] {
-  const wanted = names.map((name) => name.toLowerCase().replace(/_/g, '-'));
+function collection(data: WebsiteThemePreviewData, ...names: string[]): Entry[] {
+  const wanted = names.map((name) => name.toLowerCase().replace(/_/g, "-"));
   const key = Object.keys(data.collections || {}).find((item) =>
-    wanted.includes(item.toLowerCase().replace(/_/g, '-')),
+    wanted.includes(item.toLowerCase().replace(/_/g, "-"))
   );
   return key ? data.collections?.[key] || [] : [];
 }
@@ -280,20 +267,20 @@ function entryDescription(entry: Entry): string {
     content.tagline;
   if (direct) return valueText(direct);
   const filtered = Object.entries(content)
-    .filter(
-      ([key]) =>
-        !/image|url|href|src|logo|slug|name|tech|stack|icon|color/i.test(key),
-    )
+    .filter(([key]) => !/image|url|href|src|logo|slug|name|tech|stack|icon|color/i.test(key))
     .flatMap(([, item]) => allText(item));
-  return filtered.join(' ').slice(0, 180);
+  return filtered.join(" ").slice(0, 180);
 }
 function parseTechList(content: Record<string, unknown>, fallback: string[] = []): string[] {
   const raw = content.techStack ?? content.technologies ?? content.stack;
   if (Array.isArray(raw)) {
-    const items = raw.map(valueText).map((s) => s.trim()).filter(Boolean);
+    const items = raw
+      .map(valueText)
+      .map((s) => s.trim())
+      .filter(Boolean);
     if (items.length) return items;
   }
-  if (typeof raw === 'string' && raw.trim()) {
+  if (typeof raw === "string" && raw.trim()) {
     const items = raw
       .split(/\r?\n|,|·/)
       .map((s) => s.trim())
@@ -304,34 +291,34 @@ function parseTechList(content: Record<string, unknown>, fallback: string[] = []
 }
 function parseTitleDescList(
   raw: unknown,
-  fallback: Array<{ title: string; description: string }>,
+  fallback: Array<{ title: string; description: string }>
 ): Array<{ title: string; description: string }> {
-  if (typeof raw !== 'string' || !raw.trim()) return fallback;
+  if (typeof raw !== "string" || !raw.trim()) return fallback;
   const parsed = raw
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean)
     .map((line) => {
-      const [title, ...rest] = line.split('|');
+      const [title, ...rest] = line.split("|");
       return {
-        title: (title || '').trim(),
-        description: rest.join('|').trim(),
+        title: (title || "").trim(),
+        description: rest.join("|").trim(),
       };
     })
     .filter((item) => item.title);
   return parsed.length ? parsed : fallback;
 }
 function conciseCompanySummary(description?: string | null): string {
-  const raw = (description || '').replace(/\s+/g, ' ').trim();
+  const raw = (description || "").replace(/\s+/g, " ").trim();
   const positioned =
-    'Shaivik Technologies is a product engineering company building scalable mobile applications, web platforms, SaaS products, and AI-powered systems for modern businesses.';
+    "Shaivik Technologies is a product engineering company building scalable mobile applications, web platforms, SaaS products, and AI-powered systems for modern businesses.";
   if (!raw || /digital marketing|shaivik technologies/i.test(raw)) {
     return positioned;
   }
   if (raw.length <= 210) return raw;
   const sentences = raw.match(/[^.!?]+[.!?]+/g);
   if (sentences?.length) {
-    let out = '';
+    let out = "";
     for (const sentence of sentences) {
       const candidate = out ? `${out} ${sentence.trim()}` : sentence.trim();
       if (candidate.length > 210 && out) break;
@@ -341,9 +328,9 @@ function conciseCompanySummary(description?: string | null): string {
   }
   return raw;
 }
-function routeHref(_websiteId: string | undefined, route = ''): string {
-  const clean = route.trim().replace(/^\/+|\/+$/g, '');
-  return clean ? `/${clean}` : '/';
+function routeHref(_websiteId: string | undefined, route = ""): string {
+  const clean = route.trim().replace(/^\/+|\/+$/g, "");
+  return clean ? `/${clean}` : "/";
 }
 
 function StudioHeader({
@@ -357,12 +344,12 @@ function StudioHeader({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const fallback = [
-    { label: 'Home', href: '' },
-    { label: 'Work', href: 'work' },
-    { label: 'Services', href: 'services' },
-    { label: 'Solutions', href: 'solutions' },
-    { label: 'About', href: 'about' },
-    { label: 'Contact', href: 'contact' },
+    { label: "Home", href: "" },
+    { label: "Work", href: "work" },
+    { label: "Services", href: "services" },
+    { label: "Solutions", href: "solutions" },
+    { label: "About", href: "about" },
+    { label: "Contact", href: "contact" },
   ];
   const rawLinks = (
     data.navigation?.length
@@ -374,19 +361,19 @@ function StudioHeader({
   ).filter((item) => !/career/i.test(`${item.label} ${item.href}`));
   const hasHome = rawLinks.some(
     (item) =>
-      item.label.trim().toLowerCase() === 'home' ||
-      item.href.trim() === '' ||
-      item.href.trim() === '/',
+      item.label.trim().toLowerCase() === "home" ||
+      item.href.trim() === "" ||
+      item.href.trim() === "/"
   );
   const hasContact = rawLinks.some(
     (item) =>
-      item.label.trim().toLowerCase() === 'contact' ||
-      item.href.replace(/^\/?(?:page=)?/, '').toLowerCase() === 'contact',
+      item.label.trim().toLowerCase() === "contact" ||
+      item.href.replace(/^\/?(?:page=)?/, "").toLowerCase() === "contact"
   );
   const links = [
-    ...(hasHome ? [] : [{ label: 'Home', href: '' }]),
+    ...(hasHome ? [] : [{ label: "Home", href: "" }]),
     ...rawLinks,
-    ...(hasContact ? [] : [{ label: 'Contact', href: 'contact' }]),
+    ...(hasContact ? [] : [{ label: "Contact", href: "contact" }]),
   ];
   return (
     <header className="relative z-30 border-b border-slate-200/80 bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
@@ -413,12 +400,9 @@ function StudioHeader({
         <nav className="ml-auto hidden items-center gap-7 text-[14px] font-semibold text-[#101522] lg:flex xl:gap-10">
           {links.map((link, index) => {
             const href =
-              link.href.startsWith('http') || link.href.startsWith('#')
+              link.href.startsWith("http") || link.href.startsWith("#")
                 ? link.href
-                : routeHref(
-                    data.website.id,
-                    link.href.replace(/^\/?(?:page=)?/, ''),
-                  );
+                : routeHref(data.website.id, link.href.replace(/^\/?(?:page=)?/, ""));
             return (
               <a
                 key={`${link.href}-${index}`}
@@ -432,7 +416,7 @@ function StudioHeader({
         </nav>
         <div className="flex shrink-0 items-center gap-2">
           <a
-            href={routeHref(data.website.id, 'contact')}
+            href={routeHref(data.website.id, "contact")}
             onClick={(event) => {
               event.preventDefault();
               onContact();
@@ -443,9 +427,7 @@ function StudioHeader({
           </a>
           <button
             type="button"
-            aria-label={
-              menuOpen ? 'Close navigation menu' : 'Open navigation menu'
-            }
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
             aria-controls="studio-mobile-navigation"
             onClick={() => setMenuOpen((open) => !open)}
@@ -454,17 +436,17 @@ function StudioHeader({
             <div className="pointer-events-none relative flex h-4 w-5 flex-col items-center justify-between">
               <span
                 className={`h-0.5 w-full rounded bg-current transition-all duration-300 ${
-                  menuOpen ? 'translate-y-[7px] rotate-45' : ''
+                  menuOpen ? "translate-y-[7px] rotate-45" : ""
                 }`}
               />
               <span
                 className={`h-0.5 w-full rounded bg-current transition-all duration-300 ${
-                  menuOpen ? 'opacity-0' : ''
+                  menuOpen ? "opacity-0" : ""
                 }`}
               />
               <span
                 className={`h-0.5 w-full rounded bg-current transition-all duration-300 ${
-                  menuOpen ? '-translate-y-[7px] -rotate-45' : ''
+                  menuOpen ? "-translate-y-[7px] -rotate-45" : ""
                 }`}
               />
             </div>
@@ -480,17 +462,16 @@ function StudioHeader({
           {links.map((link) => {
             const href = routeHref(data.website.id, link.href);
             const isActive =
-              link.href === ''
-                ? currentRoute === 'home' || currentRoute === ''
-                : currentRoute === link.href ||
-                  currentRoute.startsWith(`${link.href}/`);
+              link.href === ""
+                ? currentRoute === "home" || currentRoute === ""
+                : currentRoute === link.href || currentRoute.startsWith(`${link.href}/`);
             return (
               <a
                 key={link.href}
                 href={href}
-                aria-current={isActive ? 'page' : undefined}
+                aria-current={isActive ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
-                className={`block rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-slate-50 hover:text-[var(--studio-primary)] ${isActive ? 'bg-blue-50 text-[var(--studio-primary)]' : 'text-[#101522]'}`}
+                className={`block rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-slate-50 hover:text-[var(--studio-primary)] ${isActive ? "bg-blue-50 text-[var(--studio-primary)]" : "text-[#101522]"}`}
               >
                 {link.label}
               </a>
@@ -503,23 +484,18 @@ function StudioHeader({
   );
 }
 
-const DEFAULT_BUDGET_OPTIONS = [
-  'Under $10k',
-  '$10k – $25k',
-  '$25k – $50k',
-  '$50k+',
-];
+const DEFAULT_BUDGET_OPTIONS = ["Under $10k", "$10k – $25k", "$25k – $50k", "$50k+"];
 
 function parseBudgetOptions(data: WebsiteThemePreviewData): string[] {
-  const contactEntry = collection(data, 'contact')[0]?.content || {};
-  const raw =
-    contactEntry.budgetRanges ??
-    contactEntry.budgetOptions ??
-    contactEntry.budgets;
+  const contactEntry = collection(data, "contact")[0]?.content || {};
+  const raw = contactEntry.budgetRanges ?? contactEntry.budgetOptions ?? contactEntry.budgets;
   if (Array.isArray(raw)) {
-    return raw.map(valueText).map((s) => s.trim()).filter(Boolean);
+    return raw
+      .map(valueText)
+      .map((s) => s.trim())
+      .filter(Boolean);
   }
-  if (typeof raw === 'string') {
+  if (typeof raw === "string") {
     return raw
       .split(/\r?\n|,/)
       .map((s) => s.trim())
@@ -531,10 +507,10 @@ function parseBudgetOptions(data: WebsiteThemePreviewData): string[] {
 function ProjectInquiryForm({ data }: { data: WebsiteThemePreviewData }) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState("");
   const contactEmail = data.company?.email;
   const budgetOptions = parseBudgetOptions(data);
-  const cmsServices = collection(data, 'services')
+  const cmsServices = collection(data, "services")
     .map((entry) => valueText(entry.name))
     .filter(Boolean);
   const serviceOptions = cmsServices.length
@@ -544,28 +520,28 @@ function ProjectInquiryForm({ data }: { data: WebsiteThemePreviewData }) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting) return;
-    setErrorMessage('');
+    setErrorMessage("");
     const fields = new FormData(event.currentTarget);
-    const name = String(fields.get('name') || '').trim();
-    const email = String(fields.get('email') || '').trim();
-    const phone = String(fields.get('phone') || '').trim();
-    const service = String(fields.get('service') || '').trim();
-    const budget = String(fields.get('budget') || '').trim();
-    const timeline = String(fields.get('timeline') || '').trim();
-    const requirement = String(fields.get('requirement') || '').trim();
+    const name = String(fields.get("name") || "").trim();
+    const email = String(fields.get("email") || "").trim();
+    const phone = String(fields.get("phone") || "").trim();
+    const service = String(fields.get("service") || "").trim();
+    const budget = String(fields.get("budget") || "").trim();
+    const timeline = String(fields.get("timeline") || "").trim();
+    const requirement = String(fields.get("requirement") || "").trim();
     const fullRequirements = [
       requirement,
-      budget ? `Approximate budget: ${budget}` : '',
-      timeline ? `Target timeline: ${timeline}` : '',
+      budget ? `Approximate budget: ${budget}` : "",
+      timeline ? `Target timeline: ${timeline}` : "",
     ]
       .filter(Boolean)
-      .join('\n\n');
+      .join("\n\n");
 
     setSubmitting(true);
     try {
-      const response = await fetch('/api/project-request', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/project-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName: name,
           mobile: phone,
@@ -578,7 +554,7 @@ function ProjectInquiryForm({ data }: { data: WebsiteThemePreviewData }) {
         const result = (await response.json().catch(() => null)) as {
           error?: string;
         } | null;
-        throw new Error(result?.error || 'Unable to submit your request.');
+        throw new Error(result?.error || "Unable to submit your request.");
       }
       setSubmitted(true);
     } catch (error) {
@@ -587,21 +563,19 @@ function ProjectInquiryForm({ data }: { data: WebsiteThemePreviewData }) {
           `Name: ${name}`,
           `Email: ${email}`,
           `Phone: ${phone}`,
-          service ? `Service needed: ${service}` : '',
-          budget ? `Approximate budget: ${budget}` : '',
-          timeline ? `Timeline: ${timeline}` : '',
-          '',
-          'Project details:',
+          service ? `Service needed: ${service}` : "",
+          budget ? `Approximate budget: ${budget}` : "",
+          timeline ? `Timeline: ${timeline}` : "",
+          "",
+          "Project details:",
           requirement,
         ]
           .filter(Boolean)
-          .join('\n');
+          .join("\n");
         window.location.href = `mailto:${encodeURIComponent(contactEmail)}?subject=${encodeURIComponent(`Project inquiry from ${name}`)}&body=${encodeURIComponent(body)}`;
         setSubmitted(true);
       } else {
-        setErrorMessage(
-          error instanceof Error ? error.message : 'Unable to submit your request.',
-        );
+        setErrorMessage(error instanceof Error ? error.message : "Unable to submit your request.");
       }
     } finally {
       setSubmitting(false);
@@ -611,8 +585,7 @@ function ProjectInquiryForm({ data }: { data: WebsiteThemePreviewData }) {
   if (submitted) {
     return (
       <div className="mt-6 rounded-xl bg-emerald-50 p-4 text-sm leading-6 text-emerald-900">
-        Thank you! Your project inquiry has been submitted and our team will
-        reach out shortly.
+        Thank you! Your project inquiry has been submitted and our team will reach out shortly.
       </div>
     );
   }
@@ -656,7 +629,7 @@ function ProjectInquiryForm({ data }: { data: WebsiteThemePreviewData }) {
           Service needed
           <select
             name="service"
-            defaultValue={serviceOptions[0] || 'Product Engineering'}
+            defaultValue={serviceOptions[0] || "Product Engineering"}
             className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal outline-none focus:border-[var(--studio-primary)] focus:ring-2 focus:ring-blue-100"
           >
             {serviceOptions.map((option) => (
@@ -668,8 +641,7 @@ function ProjectInquiryForm({ data }: { data: WebsiteThemePreviewData }) {
         </label>
         {budgetOptions.length > 0 && (
           <label className="text-sm font-semibold text-slate-700">
-            Approximate budget{' '}
-            <span className="font-normal text-slate-400">(optional)</span>
+            Approximate budget <span className="font-normal text-slate-400">(optional)</span>
             <select
               name="budget"
               defaultValue=""
@@ -685,8 +657,7 @@ function ProjectInquiryForm({ data }: { data: WebsiteThemePreviewData }) {
           </label>
         )}
         <label className="text-sm font-semibold text-slate-700">
-          Target timeline{' '}
-          <span className="font-normal text-slate-400">(optional)</span>
+          Target timeline <span className="font-normal text-slate-400">(optional)</span>
           <select
             name="timeline"
             defaultValue=""
@@ -720,20 +691,13 @@ function ProjectInquiryForm({ data }: { data: WebsiteThemePreviewData }) {
         disabled={submitting}
         className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--studio-navy)] px-5 py-3 text-sm font-bold text-white transition hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--studio-primary)] disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {submitting ? 'Submitting...' : 'Discuss Your Project'}{' '}
-        <ArrowUpRight size={16} />
+        {submitting ? "Submitting..." : "Discuss Your Project"} <ArrowUpRight size={16} />
       </button>
     </form>
   );
 }
 
-function ContactDialog({
-  data,
-  onClose,
-}: {
-  data: WebsiteThemePreviewData;
-  onClose: () => void;
-}) {
+function ContactDialog({ data, onClose }: { data: WebsiteThemePreviewData; onClose: () => void }) {
   return (
     <div
       className="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-slate-950/60 p-4 pt-[max(env(safe-area-inset-top),1rem)] pb-[max(env(safe-area-inset-bottom),1rem)] backdrop-blur-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
@@ -759,8 +723,7 @@ function ContactDialog({
               Tell us what you’re planning
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              Share your service needs, timeline, and goals—our engineering team
-              will follow up.
+              Share your service needs, timeline, and goals—our engineering team will follow up.
             </p>
           </div>
           <button
@@ -790,9 +753,7 @@ function SectionHeading({
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-9 sm:gap-4">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[.12em] text-[#111827]">
-          {eyebrow}
-        </p>
+        <p className="text-[11px] font-bold uppercase tracking-[.12em] text-[#111827]">{eyebrow}</p>
         <h2 className="mt-2.5 text-[22px] font-bold leading-tight tracking-[-.04em] text-[#111827] sm:mt-3 sm:text-[38px] sm:tracking-[-.045em]">
           {title}
         </h2>
@@ -821,22 +782,17 @@ function WorkCards({
     ? entries.map((entry) => {
         const projectIdentity = `${entry.slug} ${valueText(entry.name)}`
           .toLowerCase()
-          .replace(/[^a-z0-9]/g, '');
+          .replace(/[^a-z0-9]/g, "");
         const matchedProject = projectFallbacks.find((item) => {
-          const itemKey = item.slug.replace(/[^a-z0-9]/g, '');
-          return (
-            projectIdentity.includes(itemKey) ||
-            itemKey.includes(projectIdentity)
-          );
+          const itemKey = item.slug.replace(/[^a-z0-9]/g, "");
+          return projectIdentity.includes(itemKey) || itemKey.includes(projectIdentity);
         });
         const content = entry.content || {};
         const categoryText =
           valueText(content.category || content.shortDescription) ||
           matchedProject?.category ||
-          'Product Engineering';
-        const rawDesc = valueText(
-          content.description || content.summary || content.subtitle,
-        );
+          "Product Engineering";
+        const rawDesc = valueText(content.description || content.summary || content.subtitle);
         const descriptionText =
           rawDesc && rawDesc.toLowerCase() !== categoryText.toLowerCase()
             ? rawDesc
@@ -846,10 +802,9 @@ function WorkCards({
           : matchedProject?.capabilities || [];
         const techList = parseTechList(content, matchedProject?.tech || []);
         const isFeaturedTarget =
-          projectIdentity.includes('shaivikai') ||
-          entry.slug.toLowerCase().includes('shaivik-ai');
+          projectIdentity.includes("shaivikai") || entry.slug.toLowerCase().includes("shaivik-ai");
         return {
-          title: valueText(entry.name) || 'Project',
+          title: valueText(entry.name) || "Project",
           slug: entry.slug,
           category: categoryText,
           description: descriptionText,
@@ -874,12 +829,54 @@ function WorkCards({
         image: item.image,
       }));
 
+  const studioContent = collection(data, "studio-content")[0]?.content || {};
+  const studioProjectOverrides = [1, 2, 3].map((num) => {
+    const rawCaps = valueText(studioContent[`project${num}Capabilities`]);
+    const rawTech = valueText(studioContent[`project${num}Tech`]);
+    return {
+      title: valueText(studioContent[`project${num}Title`]),
+      category: valueText(studioContent[`project${num}Category`]),
+      description: valueText(studioContent[`project${num}Description`]),
+      capabilities: rawCaps
+        ? rawCaps
+            .split(/\r?\n|,/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [],
+      tech: rawTech
+        ? rawTech
+            .split(/[,·•|\n]+/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [],
+      url: valueText(studioContent[`project${num}Url`]),
+      image: imageValue(studioContent[`project${num}Image`]),
+    };
+  });
+
   const ordered = featuredFirst
-    ? [...mapped].sort(
-        (a, b) => Number(b.isFeaturedTarget) - Number(a.isFeaturedTarget),
-      )
+    ? [...mapped].sort((a, b) => Number(b.isFeaturedTarget) - Number(a.isFeaturedTarget))
     : mapped;
-  const projects = ordered.slice(0, limit);
+  const merged = ordered.map((project, index) => {
+    const override = studioProjectOverrides[index];
+    if (!override) return project;
+    return {
+      ...project,
+      title: override.title || project.title,
+      category: override.category || project.category,
+      description: override.description || project.description,
+      capabilities: override.capabilities.length ? override.capabilities : project.capabilities,
+      tech: override.tech.length ? override.tech : project.tech,
+      image: hideImages ? undefined : override.image || project.image,
+    };
+  });
+  const featuredChoice = valueText(studioContent.featuredProject).toLowerCase();
+  const priorityIndex = featuredChoice === "project 2" ? 1 : featuredChoice === "project 3" ? 2 : 0;
+  const prioritized =
+    priorityIndex > 0 && priorityIndex < merged.length
+      ? [merged[priorityIndex], ...merged.filter((_, idx) => idx !== priorityIndex)]
+      : merged;
+  const projects = prioritized.slice(0, limit);
 
   return (
     <div className="grid gap-5 md:grid-cols-2">
@@ -924,7 +921,7 @@ function WorkCards({
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
                   {project.tech.length > 0 && (
                     <p className="text-xs font-semibold tracking-wide text-slate-300">
-                      {project.tech.join(' · ')}
+                      {project.tech.join(" · ")}
                     </p>
                   )}
                   <span className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-xs font-bold text-[#0f172a] transition-colors duration-200 group-hover:bg-blue-50">
@@ -977,9 +974,7 @@ function WorkCards({
               <h3 className="mt-2 text-xl font-bold tracking-[-.03em] text-[#111827] sm:text-2xl">
                 {project.title}
               </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">
-                {project.description}
-              </p>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{project.description}</p>
               {project.capabilities.length > 0 && (
                 <ul className="mt-4 flex flex-wrap gap-1.5">
                   {project.capabilities.slice(0, 3).map((cap) => (
@@ -993,9 +988,7 @@ function WorkCards({
                 </ul>
               )}
               <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs">
-                <span className="font-semibold text-slate-500">
-                  {project.tech.join(' · ')}
-                </span>
+                <span className="font-semibold text-slate-500">{project.tech.join(" · ")}</span>
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 text-[#111827] transition-colors duration-200 group-hover:border-[var(--studio-navy)] group-hover:bg-[var(--studio-navy)] group-hover:text-white">
                   <ArrowRight
                     size={15}
@@ -1027,18 +1020,18 @@ function CtaBand({
   const whatsappHref = whatsapp
     ? /^https?:\/\//i.test(whatsapp)
       ? whatsapp
-      : `https://wa.me/${whatsapp.replace(/\D/g, '')}`
-    : '';
+      : `https://wa.me/${whatsapp.replace(/\D/g, "")}`
+    : "";
   return (
     <section className="mx-auto max-w-[1440px] px-5 pb-12 pt-8 md:px-10 md:pb-16 lg:px-12">
       <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl bg-[var(--studio-navy)] px-6 py-8 text-white sm:px-10 sm:py-10 lg:flex-row lg:items-center lg:px-12">
         <div className="relative max-w-2xl">
           <h2 className="text-[24px] font-bold tracking-[-.04em] sm:text-[36px]">
-            {title || 'Have a product to build?'}
+            {title || "Have a product to build?"}
           </h2>
           <p className="mt-2 text-sm leading-6 text-white/90 sm:text-base">
             {subtitle ||
-              'Tell us what you’re planning. We’ll help you define the architecture, scope, and right delivery approach.'}
+              "Tell us what you’re planning. We’ll help you define the architecture, scope, and right delivery approach."}
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
@@ -1047,7 +1040,7 @@ function CtaBand({
             onClick={onContact}
             className="relative inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#101522] transition duration-200 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
           >
-            {ctaLabel || 'Start a Project'} <ArrowUpRight size={17} />
+            {ctaLabel || "Start a Project"} <ArrowUpRight size={17} />
           </button>
           {whatsappHref && (
             <a
@@ -1069,16 +1062,16 @@ function StudioFooter({ data }: { data: WebsiteThemePreviewData }) {
   const configuredAddressLines = data.company?.address
     ? [data.company.address]
     : [
-        [data.company?.street, data.company?.area].filter(Boolean).join(', '),
+        [data.company?.street, data.company?.area].filter(Boolean).join(", "),
         [data.company?.city, data.company?.state, data.company?.postalCode]
           .filter(Boolean)
-          .join(', '),
+          .join(", "),
         data.company?.country,
       ].filter(Boolean);
   const addressLines = configuredAddressLines;
-  const configuredSocialLinks = Object.entries(
-    data.company?.socialLinks || {},
-  ).filter(([, url]) => typeof url === 'string' && url.trim());
+  const configuredSocialLinks = Object.entries(data.company?.socialLinks || {}).filter(
+    ([, url]) => typeof url === "string" && url.trim()
+  );
   const socialLinks = configuredSocialLinks;
 
   return (
@@ -1129,7 +1122,7 @@ function StudioFooter({ data }: { data: WebsiteThemePreviewData }) {
           )}
           {(data.company?.phone || data.company?.alternatePhone) && (
             <a
-              href={`tel:${(data.company.phone || data.company.alternatePhone || '').replace(/[^\d+]/g, '')}`}
+              href={`tel:${(data.company.phone || data.company.alternatePhone || "").replace(/[^\d+]/g, "")}`}
               target="_top"
               className="mt-2 flex items-center gap-2 hover:text-[var(--studio-primary)]"
             >
@@ -1141,10 +1134,7 @@ function StudioFooter({ data }: { data: WebsiteThemePreviewData }) {
         {socialLinks.length > 0 && (
           <div>
             <h2 className="font-bold text-[#101522]">Follow us</h2>
-            <nav
-              aria-label="Social media"
-              className="mt-3 flex flex-wrap gap-2"
-            >
+            <nav aria-label="Social media" className="mt-3 flex flex-wrap gap-2">
               {socialLinks.map(([name, url]) => {
                 return (
                   <a
@@ -1164,8 +1154,7 @@ function StudioFooter({ data }: { data: WebsiteThemePreviewData }) {
           </div>
         )}
         <p className="border-t border-slate-200 pt-5 text-xs sm:col-span-2 lg:col-span-3">
-          © {new Date().getFullYear()}{' '}
-          {data.company?.companyName || 'Shaivik Technologies'}
+          © {new Date().getFullYear()} {data.company?.companyName || "Shaivik Technologies"}
         </p>
       </div>
     </footer>
@@ -1174,21 +1163,21 @@ function StudioFooter({ data }: { data: WebsiteThemePreviewData }) {
 
 function SocialMark({ name }: { name: string }) {
   const platform = name.toLowerCase();
-  if (platform === 'facebook' || platform === 'fb') {
+  if (platform === "facebook" || platform === "fb") {
     return (
       <span aria-hidden="true" className="text-lg font-bold">
         f
       </span>
     );
   }
-  if (platform === 'linkedin' || platform === 'linked-in') {
+  if (platform === "linkedin" || platform === "linked-in") {
     return (
       <span aria-hidden="true" className="text-xs font-bold">
         in
       </span>
     );
   }
-  if (platform === 'instagram') {
+  if (platform === "instagram") {
     return (
       <svg
         aria-hidden="true"
@@ -1204,31 +1193,21 @@ function SocialMark({ name }: { name: string }) {
       </svg>
     );
   }
-  if (platform === 'youtube') {
+  if (platform === "youtube") {
     return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className="h-[18px] w-[18px]"
-        fill="currentColor"
-      >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor">
         <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.3V8.7l5.7 3.3-5.7 3.3Z" />
       </svg>
     );
   }
-  if (platform === 'github') {
+  if (platform === "github") {
     return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className="h-[18px] w-[18px]"
-        fill="currentColor"
-      >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor">
         <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.72 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.24-5.11 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
       </svg>
     );
   }
-  if (platform === 'x' || platform === 'twitter') {
+  if (platform === "x" || platform === "twitter") {
     return (
       <span aria-hidden="true" className="text-base font-semibold">
         𝕏
@@ -1250,11 +1229,9 @@ function CmsSectionList({ sections }: { sections: Section[] }) {
               section.content?.title ||
               section.sectionKey ||
               section.key ||
-              section.type,
+              section.type
           );
-          const paragraphs = allText(section.content).filter(
-            (item) => item !== title,
-          );
+          const paragraphs = allText(section.content).filter((item) => item !== title);
           const image = imageValue(section.content);
           return (
             <section
@@ -1263,26 +1240,18 @@ function CmsSectionList({ sections }: { sections: Section[] }) {
             >
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[.12em] text-[var(--studio-primary)]">
-                  {String(section.type || 'More').replace(/[_-]/g, ' ')}
+                  {String(section.type || "More").replace(/[_-]/g, " ")}
                 </p>
-                <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#111827]">
-                  {title}
-                </h2>
+                <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#111827]">{title}</h2>
                 {paragraphs.length > 0 && (
                   <p className="mt-4 max-w-2xl text-[15px] leading-7 text-slate-600">
-                    {paragraphs.join(' ')}
+                    {paragraphs.join(" ")}
                   </p>
                 )}
               </div>
               {image && (
                 <div className="relative min-h-56 overflow-hidden rounded-xl bg-slate-100">
-                  <Image
-                    src={image}
-                    alt={title}
-                    fill
-                    unoptimized
-                    className="object-cover"
-                  />
+                  <Image src={image} alt={title} fill unoptimized className="object-cover" />
                 </div>
               )}
             </section>
@@ -1298,20 +1267,18 @@ function StudioHome({
   onContact,
 }: {
   data: WebsiteThemePreviewData;
-  page?: WebsiteThemePreviewData['pages'][number];
+  page?: WebsiteThemePreviewData["pages"][number];
   onContact: () => void;
 }) {
-  const work = collection(data, 'portfolio', 'projects', 'work');
-  const services = collection(data, 'services');
-  const solutions = collection(data, 'solutions');
-  const deliverables = collection(data, 'capabilities', 'technologies');
-  const testimonials = collection(data, 'testimonials');
+  const work = collection(data, "portfolio", "projects", "work");
+  const services = collection(data, "services");
+  const solutions = collection(data, "solutions");
+  const deliverables = collection(data, "capabilities", "technologies");
+  const testimonials = collection(data, "testimonials");
   const homeServices = services.length
     ? services.slice(0, 6).map((entry) => {
         const matched = serviceFallbacks.find((item) =>
-          valueText(entry.name)
-            .toLowerCase()
-            .includes(item.title.split(' ')[0].toLowerCase()),
+          valueText(entry.name).toLowerCase().includes(item.title.split(" ")[0].toLowerCase())
         );
         const content = entry.content || {};
         const desc =
@@ -1319,35 +1286,35 @@ function StudioHome({
           matched?.description ||
           entryDescription(entry);
         return {
-          title: valueText(entry.name) || 'Service',
+          title: valueText(entry.name) || "Service",
           description: desc,
         };
       })
     : serviceFallbacks;
   const solutionDescriptions: Record<string, string> = {
-    'scalable banking & payment ecosystems':
-      'Secure, scalable digital platforms for payments, transaction workflows, and financial operations.',
-    'patient portal & telehealth platforms':
-      'HIPAA-ready patient experiences, appointment workflows, and remote consultation tools.',
-    'high-conversion commerce engine':
-      'Fast storefronts, catalog systems, and checkout flows built for reliability at scale.',
-    'autonomous agent workflows':
-      'Practical AI agents integrated with internal tools, knowledge bases, and approval steps.',
-    'real-time fleet & order tracking':
-      'Live dispatch, status updates, and route visibility across mobile and web operations.',
-    'multi-tenant cloud platforms':
-      'Isolated workspaces, role-based access, and observable SaaS foundations built for growth.',
+    "scalable banking & payment ecosystems":
+      "Secure, scalable digital platforms for payments, transaction workflows, and financial operations.",
+    "patient portal & telehealth platforms":
+      "HIPAA-ready patient experiences, appointment workflows, and remote consultation tools.",
+    "high-conversion commerce engine":
+      "Fast storefronts, catalog systems, and checkout flows built for reliability at scale.",
+    "autonomous agent workflows":
+      "Practical AI agents integrated with internal tools, knowledge bases, and approval steps.",
+    "real-time fleet & order tracking":
+      "Live dispatch, status updates, and route visibility across mobile and web operations.",
+    "multi-tenant cloud platforms":
+      "Isolated workspaces, role-based access, and observable SaaS foundations built for growth.",
   };
   const homeSolutions = solutions.length
     ? solutions.slice(0, 6).map((entry) => {
         const content = entry.content || {};
-        const title = valueText(entry.name) || 'Solution';
+        const title = valueText(entry.name) || "Solution";
         const industry = valueText(content.industry || content.category);
         const rawDesc = entryDescription(entry);
         const dedupedDesc =
           rawDesc && rawDesc.toLowerCase() !== industry.toLowerCase()
             ? rawDesc
-            : solutionDescriptions[title.toLowerCase()] || '';
+            : solutionDescriptions[title.toLowerCase()] || "";
         return {
           title,
           industry,
@@ -1356,52 +1323,44 @@ function StudioHome({
       })
     : solutionFallbacks.map((item) => ({
         ...item,
-        industry: 'Industry Solution',
+        industry: "Industry Solution",
       }));
-  const studioContent = collection(data, 'studio-content')[0]?.content || {};
+  const studioContent = collection(data, "studio-content")[0]?.content || {};
   const rawHeroEyebrow = valueText(studioContent.heroEyebrow);
   const heroEyebrow =
     !rawHeroEyebrow || /super intelligent/i.test(rawHeroEyebrow)
-      ? 'Product Engineering • AI • Digital Platforms'
+      ? "Product Engineering • AI • Digital Platforms"
       : rawHeroEyebrow;
   const heroTitle =
-    valueText(studioContent.heroTitle) ||
-    'We turn business ideas into digital products.';
+    valueText(studioContent.heroTitle) || "We turn business ideas into digital products.";
   const heroDescription =
     valueText(studioContent.heroDescription) ||
-    'A product engineering company building scalable mobile, web, SaaS, cloud, and AI-powered systems.';
-  const primaryCtaLabel =
-    valueText(studioContent.primaryCtaLabel) || 'Discuss Your Project';
-  const secondaryCtaLabel =
-    valueText(studioContent.secondaryCtaLabel) || 'View Our Work';
+    "A product engineering company building scalable mobile, web, SaaS, cloud, and AI-powered systems.";
+  const primaryCtaLabel = valueText(studioContent.primaryCtaLabel) || "Discuss Your Project";
+  const secondaryCtaLabel = valueText(studioContent.secondaryCtaLabel) || "View Our Work";
   const whatWeBuildTitle =
-    valueText(studioContent.whatWeBuildTitle) ||
-    'Products & platforms we deliver.';
+    valueText(studioContent.whatWeBuildTitle) || "Products & platforms we deliver.";
   const whyShaivikTitle =
-    valueText(studioContent.whyShaivikTitle) ||
-    'Senior engineering, built for long-term scale.';
+    valueText(studioContent.whyShaivikTitle) || "Senior engineering, built for long-term scale.";
   const processTitle =
-    valueText(studioContent.processTitle) ||
-    'From architecture to lasting impact.';
+    valueText(studioContent.processTitle) || "From architecture to lasting impact.";
   const rawCtaTitle = valueText(studioContent.ctaTitle);
   const ctaTitle =
     !rawCtaTitle || /^have a product idea\??$/i.test(rawCtaTitle)
-      ? 'Have a product to build?'
+      ? "Have a product to build?"
       : rawCtaTitle;
   const rawCtaSubtitle = valueText(studioContent.ctaSubtitle);
   const ctaSubtitle =
-    !rawCtaSubtitle ||
-    /let[’']s discuss how we can build it together/i.test(rawCtaSubtitle)
+    !rawCtaSubtitle || /let[’']s discuss how we can build it together/i.test(rawCtaSubtitle)
       ? "Tell us what you're planning. We'll help you define the architecture, scope, and right delivery approach."
       : rawCtaSubtitle;
   const heroImage =
-    imageValue(studioContent.heroImage) ||
-    '/theme-assets/studio-office-hero-v2.png';
+    imageValue(studioContent.heroImage) || "/theme-assets/studio-office-hero-v2.png";
   const sections = page?.sections || [];
   const hasCmsDeliverables = deliverables.length > 0;
   const rawDeliverables = studioContent.deliverablesList;
   const parsedDeliverableTitles =
-    typeof rawDeliverables === 'string' && rawDeliverables.trim()
+    typeof rawDeliverables === "string" && rawDeliverables.trim()
       ? rawDeliverables
           .split(/\r?\n|,/)
           .map((item) => item.trim())
@@ -1410,8 +1369,7 @@ function StudioHome({
   const deliverablesList = parsedDeliverableTitles.length
     ? parsedDeliverableTitles.slice(0, 5).map((title, index) => ({
         title,
-        description:
-          deliverableFallbacks[index % deliverableFallbacks.length].description,
+        description: deliverableFallbacks[index % deliverableFallbacks.length].description,
         Icon: deliverableFallbacks[index % deliverableFallbacks.length].icon,
       }))
     : hasCmsDeliverables
@@ -1424,42 +1382,34 @@ function StudioHome({
         }))
       : deliverableFallbacks;
   const studioDeliverables = deliverablesList;
-  const parsedWhyItems = parseTitleDescList(
-    studioContent.whyShaivikCards,
-    whyShaivikItems,
-  );
+  const parsedWhyItems = parseTitleDescList(studioContent.whyShaivikCards, whyShaivikItems);
   const hasDuplicateWhy = parsedWhyItems.some((item) =>
-    /engineering ownership|production-first architecture|senior ownership/i.test(
-      item.title,
-    ),
+    /engineering ownership|production-first architecture|senior ownership/i.test(item.title)
   );
   const studioWhyItems = hasDuplicateWhy ? whyShaivikItems : parsedWhyItems;
-  const studioProcessSteps = parseTitleDescList(
-    studioContent.processSteps,
-    [
-      {
-        title: 'Discovery & Architecture',
-        description:
-          'Align on business goals, user flows, and a scalable technical blueprint before writing production code.',
-      },
-      {
-        title: 'Iterative Build & QA',
-        description:
-          'Ship working milestones weekly with clean code reviews, responsive testing, and direct team visibility.',
-      },
-      {
-        title: 'Launch & Long-Term Support',
-        description:
-          'Deploy reliably with monitoring, performance tuning, and ongoing product evolution.',
-      },
-    ],
-  );
+  const studioProcessSteps = parseTitleDescList(studioContent.processSteps, [
+    {
+      title: "Discovery & Architecture",
+      description:
+        "Align on business goals, user flows, and a scalable technical blueprint before writing production code.",
+    },
+    {
+      title: "Iterative Build & QA",
+      description:
+        "Ship working milestones weekly with clean code reviews, responsive testing, and direct team visibility.",
+    },
+    {
+      title: "Launch & Long-Term Support",
+      description:
+        "Deploy reliably with monitoring, performance tuning, and ongoing product evolution.",
+    },
+  ]);
   const credibilityItems = [
-    'Mobile Apps',
-    'SaaS Platforms',
-    'AI Systems',
-    'Web Platforms',
-    'Cloud Infrastructure',
+    "Mobile Apps",
+    "SaaS Platforms",
+    "AI Systems",
+    "Web Platforms",
+    "Cloud Infrastructure",
   ];
   return (
     <>
@@ -1471,9 +1421,9 @@ function StudioHome({
               {heroEyebrow}
             </p>
             <h1 className="mt-4 max-w-[560px] text-[28px] font-bold leading-[1.12] tracking-[-.04em] text-[#111827] sm:mt-8 sm:text-[54px] sm:leading-[1.04] sm:tracking-[-.055em] lg:mt-9 lg:text-[58px]">
-              {heroTitle.includes('digital products') ? (
+              {heroTitle.includes("digital products") ? (
                 <>
-                  We turn business ideas into{' '}
+                  We turn business ideas into{" "}
                   <span className="text-[var(--studio-primary)]">digital products.</span>
                 </>
               ) : (
@@ -1492,7 +1442,7 @@ function StudioHome({
                 {primaryCtaLabel} <ArrowUpRight size={17} />
               </button>
               <a
-                href={routeHref(data.website.id, 'work')}
+                href={routeHref(data.website.id, "work")}
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-xs font-bold text-[#111827] transition duration-200 hover:border-[var(--studio-navy)] hover:text-[var(--studio-navy)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--studio-primary)] sm:px-6 sm:text-sm"
               >
                 <Play size={13} fill="currentColor" />
@@ -1541,7 +1491,7 @@ function StudioHome({
             title="Our Work"
             action={
               <a
-                href={routeHref(data.website.id, 'work')}
+                href={routeHref(data.website.id, "work")}
                 className="mb-1 inline-flex items-center gap-2 text-sm font-bold text-[#111827] transition hover:text-[var(--studio-primary)]"
               >
                 View All Work <ArrowUpRight size={17} />
@@ -1566,9 +1516,7 @@ function StudioHome({
                   <h3 className="text-base font-bold tracking-tight text-[#111827] sm:text-lg">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    {item.description}
-                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
                 </article>
               ))}
             </div>
@@ -1576,10 +1524,7 @@ function StudioHome({
         </section>
 
         <section className="mx-auto max-w-[1440px] px-5 py-12 md:px-10 md:py-16 lg:px-12 lg:py-20">
-          <SectionHeading
-            eyebrow="What We Build"
-            title={whatWeBuildTitle}
-          />
+          <SectionHeading eyebrow="What We Build" title={whatWeBuildTitle} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {studioDeliverables.map(
               (
@@ -1594,43 +1539,30 @@ function StudioHome({
                   icon?: LucideIcon;
                   Icon?: LucideIcon;
                 },
-                index,
+                index
               ) => {
                 const Glyph =
-                  Icon ||
-                  icon ||
-                  deliverableFallbacks[index % deliverableFallbacks.length].icon;
+                  Icon || icon || deliverableFallbacks[index % deliverableFallbacks.length].icon;
                 return (
                   <article
                     key={`${title}-${index}`}
                     className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition duration-200 hover:border-slate-300"
                   >
-                    <Glyph
-                      size={26}
-                      strokeWidth={2}
-                      className="text-[var(--studio-primary)]"
-                    />
-                    <h3 className="mt-4 text-base font-bold text-[#111827]">
-                      {title}
-                    </h3>
+                    <Glyph size={26} strokeWidth={2} className="text-[var(--studio-primary)]" />
+                    <h3 className="mt-4 text-base font-bold text-[#111827]">{title}</h3>
                     {description && (
-                      <p className="mt-1.5 text-xs leading-5 text-slate-600">
-                        {description}
-                      </p>
+                      <p className="mt-1.5 text-xs leading-5 text-slate-600">{description}</p>
                     )}
                   </article>
                 );
-              },
+              }
             )}
           </div>
         </section>
 
         <section className="border-y border-slate-200/80 bg-slate-50/70">
           <div className="mx-auto max-w-[1440px] px-5 py-12 md:px-10 md:py-16 lg:px-12 lg:py-20">
-            <SectionHeading
-              eyebrow="Why Shaivik"
-              title={whyShaivikTitle}
-            />
+            <SectionHeading eyebrow="Why Shaivik" title={whyShaivikTitle} />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {studioWhyItems.map((item, i) => (
                 <article
@@ -1638,14 +1570,12 @@ function StudioHome({
                   className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
                 >
                   <span className="text-xs font-bold text-[var(--studio-primary)]">
-                    {String(i + 1).padStart(2, '0')}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-3 text-base font-bold tracking-tight text-[#111827] sm:text-lg">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    {item.description}
-                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
                 </article>
               ))}
             </div>
@@ -1658,7 +1588,7 @@ function StudioHome({
             title="Services"
             action={
               <a
-                href={routeHref(data.website.id, 'services')}
+                href={routeHref(data.website.id, "services")}
                 className="mb-1 inline-flex items-center gap-2 text-sm font-bold text-[#111827] hover:text-[var(--studio-primary)]"
               >
                 View All Services <ArrowUpRight size={17} />
@@ -1669,12 +1599,12 @@ function StudioHome({
             {homeServices.map((item, i) => (
               <a
                 key={`${item.title}-${i}`}
-                href={routeHref(data.website.id, 'services')}
+                href={routeHref(data.website.id, "services")}
                 className="group flex flex-col justify-between gap-3 py-5 transition-colors duration-200 hover:bg-slate-50/80 sm:flex-row sm:items-center sm:px-3"
               >
                 <div className="flex items-baseline gap-4 sm:gap-6">
                   <span className="text-xs font-bold text-[var(--studio-primary)]">
-                    {String(i + 1).padStart(2, '0')}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
                     <h3 className="text-base font-bold tracking-tight text-[#111827] transition-colors group-hover:text-[var(--studio-primary)] sm:text-lg">
@@ -1703,7 +1633,7 @@ function StudioHome({
               title="Solutions we can engineer"
               action={
                 <a
-                  href={routeHref(data.website.id, 'solutions')}
+                  href={routeHref(data.website.id, "solutions")}
                   className="mb-1 inline-flex items-center gap-2 text-sm font-bold text-[#111827] hover:text-[var(--studio-primary)]"
                 >
                   View All Solutions <ArrowUpRight size={17} />
@@ -1714,24 +1644,22 @@ function StudioHome({
               {homeSolutions.map((item, i) => (
                 <a
                   key={`${item.title}-${i}`}
-                  href={routeHref(data.website.id, 'solutions')}
+                  href={routeHref(data.website.id, "solutions")}
                   className="group flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-6 motion-reduce:transform-none motion-reduce:transition-none"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-semibold uppercase tracking-[.1em] text-slate-500">
-                      {item.industry || 'Industry Solution'}
+                      {item.industry || "Industry Solution"}
                     </span>
                     <span className="text-xs font-bold text-[var(--studio-primary)]">
-                      {String(i + 1).padStart(2, '0')}
+                      {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
                   <h3 className="mt-3 text-lg font-bold tracking-tight text-[#111827] transition-colors group-hover:text-[var(--studio-primary)]">
                     {item.title}
                   </h3>
                   {item.description && (
-                    <p className="mt-2 text-sm leading-6 text-slate-600">
-                      {item.description}
-                    </p>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
                   )}
                 </a>
               ))}
@@ -1741,18 +1669,12 @@ function StudioHome({
 
         <section className="border-t border-slate-200/80 bg-white">
           <div className="mx-auto max-w-[1440px] px-5 py-12 md:px-10 md:py-16 lg:px-12 lg:py-20">
-            <SectionHeading
-              eyebrow="Delivery Process"
-              title={processTitle}
-            />
+            <SectionHeading eyebrow="Delivery Process" title={processTitle} />
             <div className="grid gap-5 md:grid-cols-3">
               {studioProcessSteps.map((step, i) => (
-                <article
-                  key={step.title}
-                  className="relative border-t-2 border-slate-200 pt-5"
-                >
+                <article key={step.title} className="relative border-t-2 border-slate-200 pt-5">
                   <div className="flex items-center gap-2 text-xs font-bold text-[var(--studio-primary)]">
-                    <span>{String(i + 1).padStart(2, '0')}</span>
+                    <span>{String(i + 1).padStart(2, "0")}</span>
                     {i < studioProcessSteps.length - 1 && (
                       <span aria-hidden="true" className="hidden text-slate-300 md:inline">
                         →
@@ -1762,9 +1684,7 @@ function StudioHome({
                   <h3 className="mt-2.5 text-lg font-bold tracking-tight text-[#111827] sm:text-xl">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    {step.description}
-                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
                 </article>
               ))}
             </div>
@@ -1774,40 +1694,25 @@ function StudioHome({
         {testimonials.length > 0 && (
           <section className="border-t border-slate-200/80 bg-slate-50/70">
             <div className="mx-auto max-w-[1440px] px-5 py-10 md:px-10 lg:px-12 lg:py-12">
-              <SectionHeading
-                eyebrow="Client Feedback"
-                title="What Clients Say"
-              />
+              <SectionHeading eyebrow="Client Feedback" title="What Clients Say" />
               <div className="grid gap-5 md:grid-cols-2">
                 {testimonials.slice(0, 4).map((item, i) => {
                   const content = item.content || {};
                   const quote = valueText(
-                    content.review ||
-                      content.quote ||
-                      content.testimonial ||
-                      content.message,
+                    content.review || content.quote || content.testimonial || content.message
                   );
-                  const role = valueText(
-                    content.designation || content.role || content.company,
-                  );
+                  const role = valueText(content.designation || content.role || content.company);
                   return (
                     <blockquote
                       key={item.id || item.slug || i}
                       className="rounded-xl border border-slate-200 bg-white p-6"
                     >
                       {quote && (
-                        <p className="text-sm leading-7 text-slate-700 sm:text-base">
-                          “{quote}”
-                        </p>
+                        <p className="text-sm leading-7 text-slate-700 sm:text-base">“{quote}”</p>
                       )}
                       <footer className="mt-4 text-sm font-bold text-[#111827]">
                         {valueText(item.name)}
-                        {role && (
-                          <span className="font-normal text-slate-500">
-                            {' '}
-                            · {role}
-                          </span>
-                        )}
+                        {role && <span className="font-normal text-slate-500"> · {role}</span>}
                       </footer>
                     </blockquote>
                   );
@@ -1820,7 +1725,7 @@ function StudioHome({
         {sections.length > 0 && <CmsSectionList sections={sections} />}
         <CtaBand
           onContact={onContact}
-          title={ctaTitle || 'Have a product to build?'}
+          title={ctaTitle || "Have a product to build?"}
           subtitle={
             ctaSubtitle ||
             "Tell us what you're planning. We'll help you define the architecture, scope, and right delivery approach."
@@ -1853,9 +1758,7 @@ function GenericCollectionPage({
   onContact: () => void;
 }) {
   const entriesWithFallbackImages = entries.map((entry, index) => {
-    const fallbackImage = fallback.length
-      ? fallback[index % fallback.length]?.image
-      : undefined;
+    const fallbackImage = fallback.length ? fallback[index % fallback.length]?.image : undefined;
     if (imageValue(entry.content) || !fallbackImage) return entry;
     return {
       ...entry,
@@ -1865,10 +1768,10 @@ function GenericCollectionPage({
 
   return (
     <main
-      className={`mx-auto max-w-[1440px] px-5 md:px-10 lg:px-12 ${eyebrow === 'Contact' ? 'pb-6' : 'min-h-[70vh] pb-12'}`}
+      className={`mx-auto max-w-[1440px] px-5 md:px-10 lg:px-12 ${eyebrow === "Contact" ? "pb-6" : "min-h-[70vh] pb-12"}`}
     >
       <section
-        className={`grid min-h-0 items-center gap-8 lg:gap-14 ${eyebrow === 'Contact' ? 'pb-4 pt-8 sm:pb-6 sm:pt-10 md:grid-cols-1' : 'py-8 sm:py-12 md:min-h-[440px] md:grid-cols-[.9fr_1.1fr] md:py-16 lg:min-h-[530px]'}`}
+        className={`grid min-h-0 items-center gap-8 lg:gap-14 ${eyebrow === "Contact" ? "pb-4 pt-8 sm:pb-6 sm:pt-10 md:grid-cols-1" : "py-8 sm:py-12 md:min-h-[440px] md:grid-cols-[.9fr_1.1fr] md:py-16 lg:min-h-[530px]"}`}
       >
         <div className="py-2 sm:py-3">
           <p className="text-xs font-bold uppercase tracking-[.14em] text-[var(--studio-primary)]">
@@ -1888,17 +1791,11 @@ function GenericCollectionPage({
             Let’s talk <ArrowUpRight size={17} />
           </button>
         </div>
-        {eyebrow !== 'Contact' && (
+        {eyebrow !== "Contact" && (
           <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-[radial-gradient(circle_at_center,#eaf3ff_0%,#f8fafc_70%)] sm:min-h-[360px] lg:min-h-[440px]">
             {image ? (
               <>
-                <Image
-                  src={image}
-                  alt=""
-                  fill
-                  unoptimized
-                  className="object-cover"
-                />
+                <Image src={image} alt="" fill unoptimized className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
                 <Image
                   src="/theme-assets/shaivik-emblem.png"
@@ -1926,18 +1823,14 @@ function GenericCollectionPage({
         <section className="pb-8 pt-4">
           <SectionHeading
             eyebrow={eyebrow}
-            title={
-              eyebrow === 'Our Work'
-                ? 'Selected work'
-                : `Explore ${eyebrow.toLowerCase()}`
-            }
+            title={eyebrow === "Our Work" ? "Selected work" : `Explore ${eyebrow.toLowerCase()}`}
           />
           <WorkCards
             entries={entriesWithFallbackImages}
             data={data}
             limit={12}
-            showProjectImages={eyebrow === 'Our Work'}
-            hideImages={eyebrow === 'Solutions' || eyebrow === 'Services'}
+            showProjectImages={eyebrow === "Our Work"}
+            hideImages={eyebrow === "Solutions" || eyebrow === "Services"}
           />
         </section>
       )}
@@ -1945,11 +1838,7 @@ function GenericCollectionPage({
         <section className="py-8">
           <SectionHeading
             eyebrow="What we do"
-            title={
-              eyebrow === 'Our Work'
-                ? 'Selected work'
-                : `Explore ${eyebrow.toLowerCase()}`
-            }
+            title={eyebrow === "Our Work" ? "Selected work" : `Explore ${eyebrow.toLowerCase()}`}
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {fallback.map((item, i) => (
@@ -1957,16 +1846,15 @@ function GenericCollectionPage({
                 key={item.title}
                 className="group overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-lg"
               >
-                {!item.image &&
-                (eyebrow === 'Solutions' || eyebrow === 'Services') ? (
+                {!item.image && (eyebrow === "Solutions" || eyebrow === "Services") ? (
                   <div className="px-5 pt-5 sm:px-6 sm:pt-6">
                     <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--studio-primary)]">
-                      {String(i + 1).padStart(2, '0')}
+                      {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
                 ) : (
                   <div
-                    className={`relative h-52 overflow-hidden ${item.image ? 'bg-slate-100' : 'bg-[radial-gradient(ellipse_at_top_right,#dbeafe,transparent_55%),linear-gradient(135deg,#f8fafc,#e2e8f0)]'}`}
+                    className={`relative h-52 overflow-hidden ${item.image ? "bg-slate-100" : "bg-[radial-gradient(ellipse_at_top_right,#dbeafe,transparent_55%),linear-gradient(135deg,#f8fafc,#e2e8f0)]"}`}
                   >
                     {item.image && (
                       <Image
@@ -1978,17 +1866,13 @@ function GenericCollectionPage({
                       />
                     )}
                     <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--studio-primary)]">
-                      {String(i + 1).padStart(2, '0')}
+                      {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
                 )}
                 <div className="p-5 sm:p-6">
-                  <h2 className="text-xl font-bold tracking-tight text-[#111827]">
-                    {item.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    {item.description}
-                  </p>
+                  <h2 className="text-xl font-bold tracking-tight text-[#111827]">{item.title}</h2>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
                 </div>
               </article>
             ))}
@@ -2011,14 +1895,12 @@ function StudioTheme({
     currentRoute
       .trim()
       .toLowerCase()
-      .replace(/^\/+|\/+$/g, '') || 'home';
-  const isHome = route === 'home';
+      .replace(/^\/+|\/+$/g, "") || "home";
+  const isHome = route === "home";
   const page =
     data.pages.find((item) => item.slug.toLowerCase() === route) ||
-    (isHome
-      ? data.pages.find((item) => item.slug.toLowerCase() === 'home')
-      : undefined);
-  const studioContent = collection(data, 'studio-content')[0]?.content || {};
+    (isHome ? data.pages.find((item) => item.slug.toLowerCase() === "home") : undefined);
+  const studioContent = collection(data, "studio-content")[0]?.content || {};
   const routeConfig: Record<
     string,
     {
@@ -2029,90 +1911,75 @@ function StudioTheme({
     }
   > = {
     work: {
-      title:
-        valueText(studioContent.workTitle) ||
-        'Products we have built for real businesses.',
-      eyebrow: 'Our Work',
+      title: valueText(studioContent.workTitle) || "Products we have built for real businesses.",
+      eyebrow: "Our Work",
       description:
         valueText(studioContent.workDescription) ||
-        'A selection of product, mobile, web and AI engagements.',
-      collections: ['portfolio', 'projects', 'work'],
+        "A selection of product, mobile, web and AI engagements.",
+      collections: ["portfolio", "projects", "work"],
     },
     portfolio: {
-      title:
-        valueText(studioContent.workTitle) ||
-        'Products we have built for real businesses.',
-      eyebrow: 'Our Work',
+      title: valueText(studioContent.workTitle) || "Products we have built for real businesses.",
+      eyebrow: "Our Work",
       description:
         valueText(studioContent.workDescription) ||
-        'A selection of product, mobile, web and AI engagements.',
-      collections: ['portfolio', 'projects', 'work'],
+        "A selection of product, mobile, web and AI engagements.",
+      collections: ["portfolio", "projects", "work"],
     },
     services: {
-      title:
-        valueText(studioContent.servicesTitle) ||
-        'From idea to a scalable product.',
-      eyebrow: 'Services',
+      title: valueText(studioContent.servicesTitle) || "From idea to a scalable product.",
+      eyebrow: "Services",
       description:
         valueText(studioContent.servicesDescription) ||
-        'We help teams take ideas from the first sketch to launch and beyond.',
-      collections: ['services'],
+        "We help teams take ideas from the first sketch to launch and beyond.",
+      collections: ["services"],
     },
     solutions: {
       title:
         valueText(studioContent.solutionsTitle) ||
-        'Technology that solves real business challenges.',
-      eyebrow: 'Solutions',
+        "Technology that solves real business challenges.",
+      eyebrow: "Solutions",
       description:
         valueText(studioContent.solutionsDescription) ||
-        'Purpose-built digital solutions for the way your business works.',
-      collections: ['solutions'],
+        "Purpose-built digital solutions for the way your business works.",
+      collections: ["solutions"],
     },
     about: {
       title:
-        valueText(studioContent.aboutTitle) ||
-        'Building technology for a better business world.',
-      eyebrow: 'About Us',
+        valueText(studioContent.aboutTitle) || "Building technology for a better business world.",
+      eyebrow: "About Us",
       description: conciseCompanySummary(data.company?.description),
       collections: [],
     },
     contact: {
-      title:
-        valueText(studioContent.contactTitle) ||
-        'Let’s build something together.',
-      eyebrow: 'Contact',
+      title: valueText(studioContent.contactTitle) || "Let’s build something together.",
+      eyebrow: "Contact",
       description:
         valueText(studioContent.contactDescription) ||
-        'Tell us what you are working on. We would love to hear about it.',
+        "Tell us what you are working on. We would love to hear about it.",
       collections: [],
     },
   };
-  const routeName = route.split('/')[0];
+  const routeName = route.split("/")[0];
   const config = routeConfig[routeName];
   const entries = config ? collection(data, ...config.collections) : [];
   const sections = page?.sections || [];
   const email = data.company?.email;
   const renderSubpage = () => {
     if (isHome)
-      return (
-        <StudioHome
-          data={data}
-          page={page}
-          onContact={() => setContactOpen(true)}
-        />
-      );
-    if (route.startsWith('work/') || route.startsWith('case-study/')) {
-      const slug = route.split('/').slice(1).join('/');
+      return <StudioHome data={data} page={page} onContact={() => setContactOpen(true)} />;
+    if (route.startsWith("work/") || route.startsWith("case-study/")) {
+      const slug = route.split("/").slice(1).join("/");
       const item = [
-        ...collection(data, 'portfolio', 'projects', 'work'),
-        ...collection(data, 'case-studies', 'case_studies'),
+        ...collection(data, "portfolio", "projects", "work"),
+        ...collection(data, "case-studies", "case_studies"),
       ].find((entry) => entry.slug === slug);
       if (!item) return <NotFound data={data} />;
       const image = imageValue(item.content);
       return (
         <main className="mx-auto min-h-[70vh] max-w-[1100px] px-5 py-12 md:px-10 md:py-16">
           <a
-            href={routeHref(data.website.id, 'work')}
+            href={routeHref(data.website.id, "work")}
             className="text-sm font-bold text-[var(--studio-primary)]"
           >
             ← All work
@@ -2138,9 +2005,7 @@ function StudioTheme({
             const content = item.content || {};
             const problem = valueText(content.problem || content.challenge);
             const solution = valueText(content.solution || content.approach);
-            const outcome = valueText(
-              content.outcome || content.impact || content.result,
-            );
+            const outcome = valueText(content.outcome || content.impact || content.result);
             const tech = Array.isArray(content.techStack || content.technologies)
               ? ((content.techStack || content.technologies) as unknown[])
                   .map(valueText)
@@ -2149,7 +2014,7 @@ function StudioTheme({
             return (
               <>
                 <p className="mt-8 max-w-3xl whitespace-pre-line text-lg leading-8 text-slate-600">
-                  {entryDescription(item) || allText(item.content).join('\n\n')}
+                  {entryDescription(item) || allText(item.content).join("\n\n")}
                 </p>
                 {(problem || solution || outcome) && (
                   <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -2158,9 +2023,7 @@ function StudioTheme({
                         <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--studio-primary)]">
                           Problem
                         </h2>
-                        <p className="mt-2 text-sm leading-6 text-slate-700">
-                          {problem}
-                        </p>
+                        <p className="mt-2 text-sm leading-6 text-slate-700">{problem}</p>
                       </div>
                     )}
                     {solution && (
@@ -2168,9 +2031,7 @@ function StudioTheme({
                         <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--studio-primary)]">
                           Solution
                         </h2>
-                        <p className="mt-2 text-sm leading-6 text-slate-700">
-                          {solution}
-                        </p>
+                        <p className="mt-2 text-sm leading-6 text-slate-700">{solution}</p>
                       </div>
                     )}
                     {outcome && (
@@ -2178,9 +2039,7 @@ function StudioTheme({
                         <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--studio-primary)]">
                           Outcome
                         </h2>
-                        <p className="mt-2 text-sm leading-6 text-slate-700">
-                          {outcome}
-                        </p>
+                        <p className="mt-2 text-sm leading-6 text-slate-700">{outcome}</p>
                       </div>
                     )}
                   </div>
@@ -2204,64 +2063,53 @@ function StudioTheme({
       );
     }
     if (!config) return <NotFound data={data} />;
-    const description =
-      (page && valueText(page.description)) || config.description;
+    const description = (page && valueText(page.description)) || config.description;
     const title = (page && valueText(page.title)) || config.title;
     const fallback =
-      routeName === 'services'
+      routeName === "services"
         ? serviceFallbacks
-        : routeName === 'solutions'
+        : routeName === "solutions"
           ? solutionFallbacks
-          : routeName === 'about'
+          : routeName === "about"
             ? parseTitleDescList(studioContent.aboutCards, [
                 {
-                  title: 'Product-minded partnership',
-                  description:
-                    'We work alongside your team from discovery through delivery.',
+                  title: "Product-minded partnership",
+                  description: "We work alongside your team from discovery through delivery.",
                 },
                 {
-                  title: 'Built for the long term',
-                  description:
-                    'Our focus is useful technology that grows with your business.',
+                  title: "Built for the long term",
+                  description: "Our focus is useful technology that grows with your business.",
                 },
                 {
-                  title: 'Craft with purpose',
+                  title: "Craft with purpose",
                   description:
-                    'Thoughtful design and engineering help turn complex problems into clear experiences.',
+                    "Thoughtful design and engineering help turn complex problems into clear experiences.",
                 },
               ]).map((item, idx) => ({
                 ...item,
                 image: [
                   imageValue(studioContent.aboutCard1Image) ||
-                    '/theme-assets/about-partnership.jpg',
-                  imageValue(studioContent.aboutCard2Image) ||
-                    '/theme-assets/about-long-term.jpg',
-                  imageValue(studioContent.aboutCard3Image) ||
-                    '/theme-assets/about-craft.jpg',
+                    "/theme-assets/about-partnership.jpg",
+                  imageValue(studioContent.aboutCard2Image) || "/theme-assets/about-long-term.jpg",
+                  imageValue(studioContent.aboutCard3Image) || "/theme-assets/about-craft.jpg",
                 ][idx % 3],
               }))
             : [];
     const pageImages: Record<string, string> = {
-      work:
-        imageValue(studioContent.workBannerImage) ||
-        '/theme-assets/project-multivendor.png',
+      work: imageValue(studioContent.workBannerImage) || "/theme-assets/project-multivendor.png",
       portfolio:
-        imageValue(studioContent.workBannerImage) ||
-        '/theme-assets/project-multivendor.png',
-      services: '',
+        imageValue(studioContent.workBannerImage) || "/theme-assets/project-multivendor.png",
+      services: "",
       solutions:
-        imageValue(studioContent.solutionsBannerImage) ||
-        '/theme-assets/project-aurora.png',
+        imageValue(studioContent.solutionsBannerImage) || "/theme-assets/project-aurora.png",
       about:
-        imageValue(studioContent.aboutBannerImage) ||
-        '/theme-assets/studio-office-hero-v2.png',
-      contact: '',
+        imageValue(studioContent.aboutBannerImage) || "/theme-assets/studio-office-hero-v2.png",
+      contact: "",
     };
-    const normalizeText = (value: string) =>
-      value.replace(/\s+/g, ' ').trim().toLowerCase();
+    const normalizeText = (value: string) => value.replace(/\s+/g, " ").trim().toLowerCase();
     const normalizedDescription = normalizeText(description);
     const uniqueSections = sections.filter((section) => {
-      const sectionText = normalizeText(allText(section.content).join(' '));
+      const sectionText = normalizeText(allText(section.content).join(" "));
       return !sectionText || sectionText !== normalizedDescription;
     });
     return (
@@ -2272,16 +2120,12 @@ function StudioTheme({
           description={description}
           entries={entries}
           data={data}
-          image={
-            pageImages[routeName] ?? '/theme-assets/studio-office-hero-v2.png'
-          }
+          image={pageImages[routeName] ?? "/theme-assets/studio-office-hero-v2.png"}
           fallback={fallback}
           onContact={() => setContactOpen(true)}
         />
-        {uniqueSections.length > 0 && (
-          <CmsSectionList sections={uniqueSections} />
-        )}
-        {routeName === 'about' && (
+        {uniqueSections.length > 0 && <CmsSectionList sections={uniqueSections} />}
+        {routeName === "about" && (
           <section className="mx-auto max-w-[1440px] px-5 pb-10 md:px-10 lg:px-12">
             <div className="grid gap-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8 lg:grid-cols-3">
               <div>
@@ -2292,8 +2136,8 @@ function StudioTheme({
                   Founder-led engineering team
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
-                  Direct collaboration with senior engineers and product
-                  designers from initial discovery through production launch.
+                  Direct collaboration with senior engineers and product designers from initial
+                  discovery through production launch.
                 </p>
               </div>
               <div>
@@ -2304,8 +2148,8 @@ function StudioTheme({
                   Mobile, Web &amp; Applied AI
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
-                  Modern TypeScript, Next.js, React Native, cloud APIs, and
-                  production AI integrations built for reliability and speed.
+                  Modern TypeScript, Next.js, React Native, cloud APIs, and production AI
+                  integrations built for reliability and speed.
                 </p>
               </div>
               <div>
@@ -2317,14 +2161,14 @@ function StudioTheme({
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
                   {data.company?.city || data.company?.country
-                    ? `Based in ${[data.company?.city, data.company?.country].filter(Boolean).join(', ')}, partnering with teams globally with transparent milestones and ongoing support.`
-                    : 'Partnering with ambitious teams globally with transparent milestones, clean handoffs, and ongoing support.'}
+                    ? `Based in ${[data.company?.city, data.company?.country].filter(Boolean).join(", ")}, partnering with teams globally with transparent milestones and ongoing support.`
+                    : "Partnering with ambitious teams globally with transparent milestones, clean handoffs, and ongoing support."}
                 </p>
               </div>
             </div>
           </section>
         )}
-        {routeName === 'contact' && (
+        {routeName === "contact" && (
           <section className="mx-auto max-w-[1440px] px-5 pb-14 md:px-10 lg:px-12">
             <div className="grid gap-8 lg:grid-cols-[1.2fr_.8fr]">
               <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
@@ -2340,12 +2184,9 @@ function StudioTheme({
                 <ProjectInquiryForm data={data} />
               </div>
               <div className="h-fit rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-                <h2 className="text-2xl font-bold text-[#111827]">
-                  Direct Contact
-                </h2>
+                <h2 className="text-2xl font-bold text-[#111827]">Direct Contact</h2>
                 <p className="mt-1.5 text-sm text-slate-600">
-                  Prefer a direct conversation? Reach us on email, phone, or
-                  WhatsApp.
+                  Prefer a direct conversation? Reach us on email, phone, or WhatsApp.
                 </p>
                 <div className="mt-5 space-y-3">
                   {email && (
@@ -2360,14 +2201,11 @@ function StudioTheme({
                   )}
                   {data.company?.phone && (
                     <a
-                      href={`tel:${data.company.phone.replace(/[^\d+]/g, '')}`}
+                      href={`tel:${data.company.phone.replace(/[^\d+]/g, "")}`}
                       target="_top"
                       className="flex items-center gap-3 font-medium text-slate-700 hover:text-[var(--studio-primary)]"
                     >
-                      <Phone
-                        size={20}
-                        className="shrink-0 text-[var(--studio-primary)]"
-                      />
+                      <Phone size={20} className="shrink-0 text-[var(--studio-primary)]" />
                       <span>{data.company.phone}</span>
                     </a>
                   )}
@@ -2377,7 +2215,7 @@ function StudioTheme({
                     href={
                       /^https?:\/\//i.test(data.company.whatsapp)
                         ? data.company.whatsapp
-                        : `https://wa.me/${data.company.whatsapp.replace(/\D/g, '')}`
+                        : `https://wa.me/${data.company.whatsapp.replace(/\D/g, "")}`
                     }
                     target="_blank"
                     rel="noreferrer"
@@ -2405,34 +2243,23 @@ function StudioTheme({
       className="min-h-screen overflow-x-hidden bg-white pb-[env(safe-area-inset-bottom)] font-sans text-[#111827]"
       style={
         {
-          fontFamily: 'Montserrat, Arial, sans-serif',
-          '--studio-primary':
-            data.company?.primaryColor ||
-            data.draftTheme?.designTokens?.colors?.primary ||
-            blue,
-          '--studio-navy':
+          fontFamily: "Montserrat, Arial, sans-serif",
+          "--studio-primary":
+            data.company?.primaryColor || data.draftTheme?.designTokens?.colors?.primary || blue,
+          "--studio-navy":
             data.company?.secondaryColor ||
             data.draftTheme?.designTokens?.colors?.secondary ||
             navy,
         } as CSSProperties
       }
     >
-      <StudioHeader
-        data={data}
-        currentRoute={route}
-        onContact={() => setContactOpen(true)}
-      />
+      <StudioHeader data={data} currentRoute={route} onContact={() => setContactOpen(true)} />
       {renderSubpage()}
       {!isHome && (
-        <CtaBand
-          onContact={() => setContactOpen(true)}
-          whatsapp={data.company?.whatsapp}
-        />
+        <CtaBand onContact={() => setContactOpen(true)} whatsapp={data.company?.whatsapp} />
       )}
       <StudioFooter data={data} />
-      {contactOpen && (
-        <ContactDialog data={data} onClose={() => setContactOpen(false)} />
-      )}
+      {contactOpen && <ContactDialog data={data} onClose={() => setContactOpen(false)} />}
     </div>
   );
 }
@@ -2444,12 +2271,9 @@ function NotFound({ data }: { data: WebsiteThemePreviewData }) {
         <p className="text-xs font-bold uppercase tracking-widest text-[var(--studio-primary)]">
           404
         </p>
-        <h1 className="mt-3 text-4xl font-bold text-[#111827]">
-          Page not found
-        </h1>
+        <h1 className="mt-3 text-4xl font-bold text-[#111827]">Page not found</h1>
         <p className="mt-3 text-slate-600">
-          This page is not part of{' '}
-          {data.company?.companyName || data.website.name} yet.
+          This page is not part of {data.company?.companyName || data.website.name} yet.
         </p>
         <a
           className="mt-6 inline-flex rounded-lg bg-[var(--studio-navy)] px-5 py-3 text-sm font-bold text-white"
